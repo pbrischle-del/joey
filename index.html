@@ -5,1341 +5,1347 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Olli & Joey – Für immer</title>
 <style>
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Georgia', serif;
-        overflow-x: hidden;
-        background-color: #0d0d0d;
-    }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    background-color: #0d0d0d;
+}
 
-    /* ADVENTS-BANNER (PROMINENT & GROSS) */
-    .advent-banner {
-        position: fixed;
-        top: 18px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 105;
-        background: linear-gradient(135deg, rgba(35, 0, 18, 0.96) 0%, rgba(60, 0, 30, 0.98) 100%);
-        color: #ffffff;
-        border: 2px solid #ffb6c1;
-        padding: 12px 28px;
-        border-radius: 25px;
-        font-family: 'Georgia', serif;
-        font-size: 1.05rem;
-        font-weight: bold;
-        letter-spacing: 1.5px;
-        text-decoration: none;
-        box-shadow: 0 0 22px rgba(255, 182, 193, 0.6), 0 0 40px rgba(216, 112, 147, 0.35), 0 6px 18px rgba(0,0,0,0.85);
-        backdrop-filter: blur(6px);
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        white-space: nowrap;
-        cursor: pointer;
-        animation: bannerGlowPulse 3s infinite ease-in-out;
-    }
+/* ADVENTS-BANNER (NORMALGROSS & KOMPAKT) */
+.advent-banner {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 105;
+    background: linear-gradient(135deg, rgba(35, 0, 18, 0.92) 0%, rgba(60, 0, 30, 0.95) 100%);
+    color: #ffffff;
+    border: 1px solid #d87093;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Georgia', serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6), 0 0 12px rgba(216, 112, 147, 0.3);
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+    animation: bannerGlowPulse 3s infinite ease-in-out;
+}
 
-    @keyframes bannerGlowPulse {
-        0%, 100% {
-            box-shadow: 0 0 22px rgba(255, 182, 193, 0.6), 0 0 40px rgba(216, 112, 147, 0.35), 0 6px 18px rgba(0,0,0,0.85);
-            border-color: #ffb6c1;
-        }
-        50% {
-            box-shadow: 0 0 32px rgba(255, 182, 193, 0.9), 0 0 55px rgba(216, 112, 147, 0.7), 0 8px 25px rgba(0,0,0,0.9);
-            border-color: #ffffff;
-        }
+@keyframes bannerGlowPulse {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 182, 193, 0.5), 0 0 20px rgba(216, 112, 147, 0.3), 0 4px 12px rgba(0,0,0,0.6);
+        border-color: #d87093;
     }
-
-    .advent-banner:hover {
-        background: #d87093;
-        color: #1a000d;
-        border-color: #ffffff;
-        box-shadow: 0 0 35px rgba(255, 182, 193, 0.95), 0 0 60px rgba(255, 255, 255, 0.6);
-        transform: translateX(-50%) translateY(-3px) scale(1.03);
+    50% {
+        box-shadow: 0 0 20px rgba(255, 182, 193, 0.8), 0 0 30px rgba(216, 112, 147, 0.6), 0 6px 15px rgba(0,0,0,0.8);
+        border-color: #ffb6c1;
     }
+}
 
-    .advent-banner .advent-sparkle {
-        font-size: 1.2rem;
-        animation: adventPulse 1.8s infinite ease-in-out;
-    }
+.advent-banner:hover {
+    background: #d87093;
+    color: #1a000d;
+    border-color: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.85);
+    transform: translateX(-50%) translateY(-2px);
+}
 
-    @keyframes adventPulse {
-        0%, 100% { opacity: 0.7; transform: scale(0.9); }
-        50% { opacity: 1; transform: scale(1.25); filter: drop-shadow(0 0 8px #ffffff); }
-    }
+.advent-banner .advent-sparkle {
+    font-size: 1rem;
+    animation: adventPulse 1.8s infinite ease-in-out;
+}
 
-    /* NACHTMODUS STERNEN & MOND CONTAINER */
-    #night-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 99;
-        display: none;
-        background: radial-gradient(ellipse at bottom, rgba(27, 39, 53, 0.7) 0%, rgba(9, 10, 15, 0.85) 100%);
-        transition: opacity 0.5s ease;
-    }
+@keyframes adventPulse {
+    0%, 100% { opacity: 0.7; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.25); filter: drop-shadow(0 0 8px #ffffff); }
+}
 
-    /* DER LEUCHTENDE MOND (KLICKBAR / LONG-PRESS) */
-    .moon {
-        position: absolute;
-        top: 40px;
-        left: 40px;
-        width: 70px;
-        height: 70px;
-        border-radius: 50%;
-        background: #fffdf0;
-        box-shadow: 0 0 20px #fffdf0, 0 0 40px #ffb6c1, 0 0 80px rgba(255, 182, 193, 0.5);
-        opacity: 0.9;
-        pointer-events: auto;
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none;
-        transition: transform 0.3s ease, background 1s ease, box-shadow 1s ease;
-        z-index: 102;
-    }
+/* NACHTMODUS STERNEN & MOND CONTAINER */
+#night-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+    display: none;
+    background: radial-gradient(ellipse at bottom, rgba(27, 39, 53, 0.7) 0%, rgba(9, 10, 15, 0.85) 100%);
+    transition: opacity 0.5s ease;
+}
 
-    .moon:active {
-        transform: scale(0.92);
-    }
+/* DER LEUCHTENDE MOND (KLICKBAR / LONG-PRESS) */
+.moon {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #fffdf0;
+    box-shadow: 0 0 20px #fffdf0, 0 0 40px #ffb6c1, 0 0 80px rgba(255, 182, 193, 0.5);
+    opacity: 0.9;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.3s ease, background 1s ease, box-shadow 1s ease;
+    z-index: 102;
+}
 
-    /* BLUTMOND EFFEKT */
-    .moon.blood-moon {
-        background: #8b0000;
-        box-shadow: 0 0 25px #ff0000, 0 0 55px #b30000, 0 0 95px rgba(255, 0, 0, 0.75);
-    }
+.moon:active {
+    transform: scale(0.92);
+}
 
-    /* STERNSCHNUPPE */
-    .shooting-star {
-        position: fixed;
-        top: 10%;
-        left: -150px;
-        width: 140px;
-        height: 2px;
-        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #ffb6c1 50%, #ffffff 100%);
-        border-radius: 50%;
-        box-shadow: 0 0 10px #ffffff, 0 0 20px #ffb6c1;
-        transform: rotate(22deg);
-        z-index: 1000;
-        pointer-events: none;
-        animation: shootAcross 1.3s ease-in forwards;
-    }
+/* BLUTMOND EFFEKT */
+.moon.blood-moon {
+    background: #8b0000;
+    box-shadow: 0 0 25px #ff0000, 0 0 55px #b30000, 0 0 95px rgba(255, 0, 0, 0.75);
+}
 
-    .shooting-star::after {
-        content: '✦';
-        position: absolute;
-        right: -6px;
-        top: -10px;
-        color: #ffffff;
-        font-size: 14px;
-        text-shadow: 0 0 8px #ffffff, 0 0 15px #ffb6c1;
-    }
+/* STERNSCHNUPPE */
+.shooting-star {
+    position: fixed;
+    top: 10%;
+    left: -150px;
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #ffb6c1 50%, #ffffff 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffffff, 0 0 20px #ffb6c1;
+    transform: rotate(22deg);
+    z-index: 1000;
+    pointer-events: none;
+    animation: shootAcross 1.3s ease-in forwards;
+}
 
-    @keyframes shootAcross {
-        0% {
-            transform: translate(0, 0) rotate(22deg);
-            opacity: 1;
-        }
-        80% {
-            opacity: 1;
-        }
-        100% {
-            transform: translate(125vw, 45vh) rotate(22deg);
-            opacity: 0;
-        }
-    }
+.shooting-star::after {
+    content: '✦';
+    position: absolute;
+    right: -6px;
+    top: -10px;
+    color: #ffffff;
+    font-size: 14px;
+    text-shadow: 0 0 8px #ffffff, 0 0 15px #ffb6c1;
+}
 
-    /* VAMPIR-BANNER BEI BLUTMOND & MOND-FLÜSTERN */
-    .bloodmoon-toast {
-        position: fixed;
-        top: 125px;
-        left: 40px;
-        z-index: 1001;
-        background-color: rgba(25, 0, 5, 0.94);
-        color: #ffccd5;
-        border: 1px solid #b30000;
-        padding: 12px 16px;
-        border-radius: 10px;
-        font-family: 'Georgia', serif;
-        font-size: 0.85rem;
-        max-width: 260px;
-        box-shadow: 0 0 20px rgba(179, 0, 0, 0.7);
-        animation: fadeIn 0.4s ease;
-    }
-
-    .moon-whisper-toast {
-        position: fixed;
-        top: 125px;
-        left: 40px;
-        z-index: 1001;
-        background-color: rgba(18, 8, 24, 0.92);
-        color: #fffdf0;
-        border: 1px solid rgba(255, 182, 193, 0.7);
-        padding: 11px 15px;
-        border-radius: 12px;
-        font-family: 'Georgia', serif;
-        font-style: italic;
-        font-size: 0.84rem;
-        line-height: 1.4;
-        max-width: 270px;
-        box-shadow: 0 0 22px rgba(255, 253, 240, 0.35), 0 0 35px rgba(216, 112, 147, 0.35);
-        animation: fadeIn 0.4s ease;
-        pointer-events: none;
-    }
-
-    /* DEZENTER HINWEIS BEI KURZ-KLICK AUF EINEN PORTAL-STERN */
-    .star-hint-toast {
-        position: fixed;
-        z-index: 1002;
-        background-color: rgba(18, 0, 12, 0.92);
-        color: #ffb6c1;
-        border: 1px solid #d87093;
-        padding: 7px 12px;
-        border-radius: 12px;
-        font-family: 'Georgia', serif;
-        font-style: italic;
-        font-size: 0.78rem;
-        white-space: nowrap;
-        box-shadow: 0 0 14px rgba(255, 182, 193, 0.45);
-        animation: fadeIn 0.25s ease;
-        pointer-events: none;
-    }
-
-    /* STERNE FUNKELN ANIMATION */
-    .star-field {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    .star {
-        position: absolute;
-        background-color: #ffffff;
-        border-radius: 50%;
-        animation: twinkle var(--duration) infinite ease-in-out;
-    }
-
-    @keyframes twinkle {
-        0%, 100% { opacity: 0.2; transform: scale(0.8); }
-        50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 6px #ffffff; }
-    }
-
-    /* BESONDERE PORTAL-STERNE (HEAVEN & DARKNESS) */
-    .portal-star {
-        position: absolute;
-        width: 6px;
-        height: 6px;
-        background-color: #ffffff;
-        border-radius: 50%;
-        pointer-events: auto;
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none;
-        z-index: 103;
-        transition: transform 0.3s ease;
-    }
-
-    .portal-star::after {
-        content: '';
-        position: absolute;
-        top: -14px;
-        left: -14px;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-    }
-
-    .portal-star:active {
-        transform: scale(1.8);
-    }
-
-    .portal-star.beacon-flash {
-        animation: portalStarBeacon 0.8s infinite alternate ease-in-out !important;
-    }
-
-    @keyframes portalStarBeacon {
-        0% {
-            opacity: 0.85;
-            transform: scale(1.5);
-            box-shadow: 0 0 14px #ffffff, 0 0 28px #ffb6c1, 0 0 42px #ffffff;
-        }
-        100% {
-            opacity: 1;
-            transform: scale(2.4);
-            box-shadow: 0 0 20px #ffffff, 0 0 40px #ffb6c1, 0 0 65px #ffffff;
-        }
-    }
-
-    .heaven-star {
-        top: 34%;
-        left: 6%;
-        animation: pulseHeavenStar 2s infinite ease-in-out;
-    }
-
-    .darkness-star {
-        top: 84%;
-        left: 91%;
-        animation: pulseDarknessStar 2.2s infinite ease-in-out;
-    }
-
-    @keyframes pulseHeavenStar {
-        0%, 100% {
-            opacity: 0.55;
-            transform: scale(1);
-            box-shadow: 0 0 8px #ffffff, 0 0 16px #fffdf0;
-        }
-        50% {
-            opacity: 1;
-            transform: scale(1.55);
-            box-shadow: 0 0 14px #ffffff, 0 0 28px #ffffff, 0 0 40px #ffb6c1;
-        }
-    }
-
-    @keyframes pulseDarknessStar {
-        0%, 100% {
-            opacity: 0.55;
-            transform: scale(1);
-            box-shadow: 0 0 8px #ffffff, 0 0 16px #d87093;
-        }
-        50% {
-            opacity: 1;
-            transform: scale(1.55);
-            box-shadow: 0 0 14px #ffffff, 0 0 26px #ffb6c1, 0 0 38px #8b0000;
-        }
-    }
-
-    /* NACHTMODUS-BUTTON (Ganz oben rechts) */
-    .night-mode-btn {
-        position: fixed;
-        top: 15px;
-        right: 15px;
-        z-index: 100;
-        background-color: rgba(26, 0, 13, 0.85);
-        color: #ffb6c1;
-        border: 1px solid #d87093;
-        padding: 6px 12px;
-        font-family: 'Georgia', serif;
-        font-size: 0.8rem;
-        border-radius: 15px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-    }
-
-    .night-mode-btn:hover {
-        background-color: #d87093;
-        color: #1a000d;
-        box-shadow: 0 0 10px #ffb6c1;
-    }
-
-    /* Flexbox-Container für Standardansicht */
-    .split-container {
-        display: flex;
-        flex-direction: row;
-        min-height: 100vh;
-        width: 100%;
-    }
-
-    /* Linke Seite: Joey (Rosa) */
-    .joey-side {
-        background-color: #d87093;
-        color: #1a000d;
-        width: 50%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        padding: 65px 15px 90px 15px;
-        box-sizing: border-box;
-        transition: background-color 0.5s ease;
-    }
-
-    /* Rechte Seite: Olli (Schwarz) */
-    .olli-side {
-        background-color: #0d0d0d;
-        color: #d87093;
-        width: 50%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        padding: 65px 15px 90px 15px;
-        box-sizing: border-box;
-        border-left: 1px solid #2a0010;
-    }
-
-    h1 {
-        font-size: 2.5rem;
-        margin: 5px 0;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        transition: text-shadow 0.5s ease, color 0.5s ease;
-    }
-
-    .joey-side h1 {
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-    }
-
-    .olli-side h1 {
-        color: #ffb6c1;
-        text-shadow: 0 0 10px rgba(216, 112, 147, 0.5);
-    }
-
-    body.night-active .joey-side h1 {
-        color: #ffffff;
-        animation: pulseGothJoey 2.5s infinite ease-in-out;
-    }
-
-    body.night-active .olli-side h1 {
-        color: #ffb6c1;
-        animation: pulseGothOlli 2.5s infinite ease-in-out;
-    }
-
-    @keyframes pulseGothJoey {
-        0%, 100% { text-shadow: 0 0 10px #4a0e2e, 0 0 20px #d87093; }
-        50% { text-shadow: 0 0 20px #ffffff, 0 0 35px #ffb6c1, 0 0 50px #d87093; }
-    }
-
-    @keyframes pulseGothOlli {
-        0%, 100% { text-shadow: 0 0 10px #d87093, 0 0 20px #1a000d; }
-        50% { text-shadow: 0 0 20px #ffb6c1, 0 0 35px #d87093, 0 0 50px #ffb6c1; }
-    }
-
-    .interactive-letter {
-        cursor: pointer;
-        display: inline-block;
-        transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
-    }
-
-    .interactive-letter:hover {
-        color: #ffffff;
-        transform: scale(1.2);
-        text-shadow: 0 0 8px #4a0e2e;
-    }
-
-    pre.ascii-art {
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 12px;
-        line-height: 1.15;
-        margin: 8px auto;
-        white-space: pre;
-        display: inline-block;
-        text-align: left;
-    }
-
-    .joey-side pre.ascii-art {
-        color: #4a0e2e;
-    }
-
-    .olli-side pre.ascii-art {
-        color: #d87093;
-    }
-
-    p.message {
-        font-size: 1rem;
-        line-height: 1.4;
-        max-width: 320px;
-        margin: 10px auto;
-        font-style: italic;
-    }
-
-    .interactive-word {
-        cursor: pointer;
-        font-weight: bold;
-        display: inline-block;
-        transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
-    }
-
-    .interactive-word:hover {
-        color: #ffffff;
-        transform: scale(1.1);
-        text-shadow: 0 0 8px #ffb6c1;
-    }
-
-    .interactive-love-footer {
-        cursor: pointer;
-        display: inline-block;
-        transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
-    }
-
-    .interactive-love-footer:hover {
-        color: #ffffff;
-        transform: scale(1.15);
-        text-shadow: 0 0 8px #ffb6c1;
-    }
-
-    .interactive-symbol {
-        font-size: 1.6rem;
-        margin: 6px auto;
-        cursor: pointer;
-        user-select: none;
-        display: inline-block;
-        transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .interactive-symbol:hover {
-        transform: scale(1.35);
-        filter: drop-shadow(0 0 8px #ffb6c1);
-    }
-
-    .interactive-text {
-        cursor: pointer;
-        font-weight: bold;
-        display: inline-block;
-        margin: 8px auto;
-        font-size: 0.95rem;
-        transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .interactive-text:hover {
-        color: #ffffff;
-        transform: scale(1.1);
-        text-shadow: 0 0 8px #d87093;
-    }
-
-    .interactive-star {
-        cursor: pointer;
-        display: inline-block;
-        transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
-    }
-
-    .interactive-star:hover {
-        color: #ffffff;
-        transform: scale(1.4);
-        filter: drop-shadow(0 0 8px #ffb6c1);
-    }
-
-    .secret-box {
-        display: none;
-        margin: 10px auto;
-        padding: 12px 28px 12px 14px;
-        max-width: 320px;
-        border-radius: 8px;
-        font-family: 'Courier New', monospace;
-        font-size: 0.85rem;
-        animation: fadeIn 0.4s ease;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        position: relative;
-        z-index: 101;
-    }
-
-    .box-close-btn {
-        position: absolute;
-        top: 4px;
-        right: 8px;
-        cursor: pointer;
-        font-family: 'Georgia', sans-serif;
-        font-size: 1rem;
-        font-weight: bold;
-        line-height: 1;
-        opacity: 0.6;
-        transition: opacity 0.2s ease, transform 0.2s ease;
-        user-select: none;
-    }
-
-    .box-close-btn:hover {
+@keyframes shootAcross {
+    0% {
+        transform: translate(0, 0) rotate(22deg);
         opacity: 1;
-        transform: scale(1.2);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(125vw, 45vh) rotate(22deg);
+        opacity: 0;
+    }
+}
+
+/* VAMPIR-BANNER BEI BLUTMOND & MOND-FLÜSTERN */
+.bloodmoon-toast {
+    position: fixed;
+    top: 125px;
+    left: 40px;
+    z-index: 1001;
+    background-color: rgba(25, 0, 5, 0.94);
+    color: #ffccd5;
+    border: 1px solid #b30000;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: 'Georgia', serif;
+    font-size: 0.85rem;
+    max-width: 260px;
+    box-shadow: 0 0 20px rgba(179, 0, 0, 0.7);
+    animation: fadeIn 0.4s ease;
+}
+
+.moon-whisper-toast {
+    position: fixed;
+    top: 125px;
+    left: 40px;
+    z-index: 1001;
+    background-color: rgba(18, 8, 24, 0.92);
+    color: #fffdf0;
+    border: 1px solid rgba(255, 182, 193, 0.7);
+    padding: 11px 15px;
+    border-radius: 12px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    max-width: 270px;
+    box-shadow: 0 0 22px rgba(255, 253, 240, 0.35), 0 0 35px rgba(216, 112, 147, 0.35);
+    animation: fadeIn 0.4s ease;
+    pointer-events: none;
+}
+
+/* DEZENTER HINWEIS BEI KURZ-KLICK AUF EINEN PORTAL-STERN */
+.star-hint-toast {
+    position: fixed;
+    z-index: 1002;
+    background-color: rgba(18, 0, 12, 0.92);
+    color: #ffb6c1;
+    border: 1px solid #d87093;
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    box-shadow: 0 0 14px rgba(255, 182, 193, 0.45);
+    animation: fadeIn 0.25s ease;
+    pointer-events: none;
+}
+
+/* STERNE FUNKELN ANIMATION */
+.star-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+    animation: twinkle var(--duration) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 6px #ffffff; }
+}
+
+/* BESONDERE PORTAL-STERNE (HEAVEN & DARKNESS) */
+.portal-star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 103;
+    transition: transform 0.3s ease;
+}
+
+.portal-star::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
+.portal-star:active {
+    transform: scale(1.8);
+}
+
+.portal-star.beacon-flash {
+    animation: portalStarBeacon 0.8s infinite alternate ease-in-out !important;
+}
+
+@keyframes portalStarBeacon {
+    0% {
+        opacity: 0.85;
+        transform: scale(1.5);
+        box-shadow: 0 0 14px #ffffff, 0 0 28px #ffb6c1, 0 0 42px #ffffff;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(2.4);
+        box-shadow: 0 0 20px #ffffff, 0 0 40px #ffb6c1, 0 0 65px #ffffff;
+    }
+}
+
+.heaven-star {
+    top: 34%;
+    left: 6%;
+    animation: pulseHeavenStar 2s infinite ease-in-out;
+}
+
+.darkness-star {
+    top: 84%;
+    left: 91%;
+    animation: pulseDarknessStar 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseHeavenStar {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+        box-shadow: 0 0 8px #ffffff, 0 0 16px #fffdf0;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.55);
+        box-shadow: 0 0 14px #ffffff, 0 0 28px #ffffff, 0 0 40px #ffb6c1;
+    }
+}
+
+@keyframes pulseDarknessStar {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+        box-shadow: 0 0 8px #ffffff, 0 0 16px #d87093;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.55);
+        box-shadow: 0 0 14px #ffffff, 0 0 26px #ffb6c1, 0 0 38px #8b0000;
+    }
+}
+
+/* NACHTMODUS-BUTTON (Ganz oben rechts) */
+.night-mode-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    background-color: rgba(26, 0, 13, 0.85);
+    color: #ffb6c1;
+    border: 1px solid #d87093;
+    padding: 6px 12px;
+    font-family: 'Georgia', serif;
+    font-size: 0.8rem;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.night-mode-btn:hover {
+    background-color: #d87093;
+    color: #1a000d;
+    box-shadow: 0 0 10px #ffb6c1;
+}
+
+/* Flexbox-Container für Standardansicht */
+.split-container {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Linke Seite: Joey (Rosa) */
+.joey-side {
+    background-color: #d87093;
+    color: #1a000d;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 15px 90px 15px;
+    box-sizing: border-box;
+    transition: background-color 0.5s ease;
+}
+
+/* Rechte Seite: Olli (Schwarz) */
+.olli-side {
+    background-color: #0d0d0d;
+    color: #d87093;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 15px 90px 15px;
+    box-sizing: border-box;
+    border-left: 1px solid #2a0010;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin: 5px 0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: text-shadow 0.5s ease, color 0.5s ease;
+}
+
+.joey-side h1 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.olli-side h1 {
+    color: #ffb6c1;
+    text-shadow: 0 0 10px rgba(216, 112, 147, 0.5);
+}
+
+body.night-active .joey-side h1 {
+    color: #ffffff;
+    animation: pulseGothJoey 2.5s infinite ease-in-out;
+}
+
+body.night-active .olli-side h1 {
+    color: #ffb6c1;
+    animation: pulseGothOlli 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseGothJoey {
+    0%, 100% { text-shadow: 0 0 10px #4a0e2e, 0 0 20px #d87093; }
+    50% { text-shadow: 0 0 20px #ffffff, 0 0 35px #ffb6c1, 0 0 50px #d87093; }
+}
+
+@keyframes pulseGothOlli {
+    0%, 100% { text-shadow: 0 0 10px #d87093, 0 0 20px #1a000d; }
+    50% { text-shadow: 0 0 20px #ffb6c1, 0 0 35px #d87093, 0 0 50px #ffb6c1; }
+}
+
+.interactive-letter {
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.interactive-letter:hover {
+    color: #ffffff;
+    transform: scale(1.2);
+    text-shadow: 0 0 8px #4a0e2e;
+}
+
+pre.ascii-art {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.15;
+    margin: 8px auto;
+    white-space: pre;
+    display: inline-block;
+    text-align: left;
+}
+
+.joey-side pre.ascii-art {
+    color: #4a0e2e;
+}
+
+.olli-side pre.ascii-art {
+    color: #d87093;
+}
+
+p.message {
+    font-size: 1rem;
+    line-height: 1.4;
+    max-width: 320px;
+    margin: 10px auto;
+    font-style: italic;
+}
+
+.interactive-word {
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.interactive-word:hover {
+    color: #ffffff;
+    transform: scale(1.1);
+    text-shadow: 0 0 8px #ffb6c1;
+}
+
+.interactive-love-footer {
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.interactive-love-footer:hover {
+    color: #ffffff;
+    transform: scale(1.15);
+    text-shadow: 0 0 8px #ffb6c1;
+}
+
+.interactive-symbol {
+    font-size: 1.6rem;
+    margin: 6px auto;
+    cursor: pointer;
+    user-select: none;
+    display: inline-block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.interactive-symbol:hover {
+    transform: scale(1.35);
+    filter: drop-shadow(0 0 8px #ffb6c1);
+}
+
+.interactive-text {
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    margin: 8px auto;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.interactive-text:hover {
+    color: #ffffff;
+    transform: scale(1.1);
+    text-shadow: 0 0 8px #d87093;
+}
+
+.interactive-star {
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+
+.interactive-star:hover {
+    color: #ffffff;
+    transform: scale(1.4);
+    filter: drop-shadow(0 0 8px #ffb6c1);
+}
+
+.secret-box {
+    display: none;
+    margin: 10px auto;
+    padding: 12px 28px 12px 14px;
+    max-width: 320px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    animation: fadeIn 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 101;
+}
+
+.box-close-btn {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    cursor: pointer;
+    font-family: 'Georgia', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1;
+    opacity: 0.6;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    user-select: none;
+}
+
+.box-close-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.secret-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-top: 8px;
+    display: block;
+}
+
+.joey-side .secret-box {
+    border: 1px dashed #4a0e2e;
+    background-color: #ffc0cb;
+    color: #2b0017;
+}
+
+.joey-side .box-close-btn {
+    color: #2b0017;
+}
+
+.olli-side .secret-box {
+    border: 1px dashed #d87093;
+    background-color: #1a000d;
+    color: #ffb6c1;
+}
+
+.olli-side .box-close-btn {
+    color: #ffb6c1;
+}
+
+#secret-ewigkeit {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.countdown-timer {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 6px #d87093;
+    line-height: 1.4;
+}
+
+.spell-input-container {
+    display: none;
+    margin-top: 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.spell-input {
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px dotted #d87093;
+    color: #ffc0cb;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    outline: none;
+    width: 140px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.spell-input::placeholder {
+    color: #d87093;
+    opacity: 0.6;
+}
+
+.spell-input:focus {
+    border-style: solid;
+    box-shadow: 0 0 8px rgba(216, 112, 147, 0.5);
+    background-color: rgba(26, 0, 13, 0.8);
+    width: 160px;
+}
+
+.spell-submit-btn {
+    background: none;
+    border: none;
+    color: #ffb6c1;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0;
+    transition: transform 0.2s ease;
+}
+
+.spell-submit-btn:hover {
+    transform: scale(1.25);
+}
+
+.mutmacher-container {
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.mutmacher-btn-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.mutmacher-btn {
+    background-color: #4a0e2e;
+    color: #ffb6c1;
+    border: 1px solid #ffb6c1;
+    padding: 10px 16px;
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.mutmacher-btn:hover {
+    background-color: #ffb6c1;
+    color: #1a000d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+}
+
+.mutmacher-clear-btn {
+    background-color: #4a0e2e;
+    color: #ffb6c1;
+    border: 1px solid #ffb6c1;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mutmacher-clear-btn:hover {
+    background-color: #ffb6c1;
+    color: #1a000d;
+    transform: scale(1.15) rotate(15deg);
+    box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+}
+
+.mutmacher-text {
+    display: none;
+    margin: 12px auto 0 auto;
+    padding: 10px 14px;
+    max-width: 320px;
+    background-color: rgba(26, 0, 13, 0.85);
+    color: #ffc0cb;
+    border-radius: 10px;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    border: 1px solid #d87093;
+    animation: fadeIn 0.4s ease;
+    white-space: pre-line;
+    position: relative;
+    z-index: 101;
+}
+
+.footer-note {
+    font-size: 0.8rem;
+    margin-top: 15px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.bottom-controls-wrapper {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 101;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+body.night-active .bottom-controls-wrapper {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.mini-vinyl-trigger {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    z-index: 104;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        #1a000d 0%, #1a000d 10%,
+        #d87093 11%, #ffb6c1 28%, #d87093 34%,
+        #111111 35%, #222222 44%, #111111 53%,
+        #1e1e1e 62%, #111111 71%, #202020 82%,
+        #0a0a0a 96%, #d87093 100%);
+    border: 1.5px solid #d87093;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.mini-vinyl-trigger:hover {
+    transform: scale(1.12) rotate(25deg);
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.7);
+}
+
+body.night-active .mini-vinyl-trigger {
+    border-color: #ffb6c1;
+    animation: vinylNightGlow 2.6s infinite ease-in-out;
+}
+
+.mini-vinyl-trigger.playing {
+    animation: spinVinyl 3.5s linear infinite !important;
+}
+
+@keyframes vinylNightGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(216, 112, 147, 0.65), 0 0 22px rgba(255, 182, 193, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 18px rgba(255, 182, 193, 0.95), 0 0 34px rgba(216, 112, 147, 0.75);
+    }
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(8, 0, 5, 0.84);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease;
+}
+
+.vinyl-modal-backdrop.open {
+    display: flex;
+}
+
+.vinyl-player-card {
+    position: relative;
+    background: linear-gradient(165deg, rgba(26, 0, 13, 0.97) 0%, rgba(10, 10, 12, 0.98) 100%);
+    border: 1px solid #d87093;
+    border-radius: 22px;
+    padding: 22px 20px 20px 20px;
+    max-width: 390px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(216, 112, 147, 0.3);
+    color: #ffb6c1;
+}
+
+.vinyl-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #ffb6c1;
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.75;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.vinyl-close-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.vinyl-header-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffb6c1;
+    margin: 0 0 4px 0;
+}
+
+.vinyl-mode-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-style: italic;
+    color: #ffc0cb;
+    opacity: 0.85;
+    margin-bottom: 14px;
+}
+
+.turntable-stage {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 14px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-vinyl-disc {
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle at center,
+            #111111 0px,
+            #111111 3px,
+            #1f1f1f 4px,
+            #141414 6px
+        );
+    border: 2px solid #2e2e2e;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.9), 0 0 18px rgba(216, 112, 147, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.big-vinyl-disc::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(255, 182, 193, 0.14) 30deg,
+        transparent 65deg,
+        transparent 180deg,
+        rgba(255, 182, 193, 0.12) 215deg,
+        transparent 250deg
+    );
+    pointer-events: none;
+}
+
+.big-vinyl-disc.spinning {
+    animation: spinVinyl 4s linear infinite;
+}
+
+.vinyl-center-label {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffb6c1 0%, #d87093 85%, #9e3f61 100%);
+    border: 2px solid #4a0e2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #1a000d;
+    font-weight: bold;
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+    box-sizing: border-box;
+    padding: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.vinyl-center-label span {
+    display: block;
+    line-height: 1.15;
+}
+
+.vinyl-spindle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #0d0d0d;
+    border: 1.5px solid #ffb6c1;
+    margin: 3px auto;
+}
+
+.vinyl-tonearm {
+    position: absolute;
+    top: 4px;
+    right: -6px;
+    width: 14px;
+    height: 112px;
+    transform-origin: 7px 10px;
+    transform: rotate(-18deg);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.vinyl-tonearm.on-record {
+    transform: rotate(22deg);
+}
+
+.tonearm-base {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffb6c1, #8a3854);
+    border: 1px solid #1a000d;
+    margin-left: -2px;
+}
+
+.tonearm-rod {
+    width: 3px;
+    height: 82px;
+    background: linear-gradient(90deg, #cccccc, #ffffff, #999999);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.tonearm-head {
+    width: 9px;
+    height: 14px;
+    background: #d87093;
+    border: 1px solid #ffb6c1;
+    border-radius: 2px;
+    margin: 0 auto;
+    transform: rotate(18deg);
+}
+
+.vinyl-now-playing {
+    font-size: 0.82rem;
+    color: #ffffff;
+    min-height: 1.3em;
+    margin-bottom: 12px;
+    font-style: italic;
+    text-shadow: 0 0 8px rgba(216, 112, 147, 0.6);
+}
+
+.vinyl-tracklist {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.vinyl-track-btn {
+    background-color: rgba(26, 0, 13, 0.85);
+    color: #ffb6c1;
+    border: 1px solid #d87093;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-family: 'Georgia', serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    gap: 8px;
+}
+
+.vinyl-track-btn:hover {
+    background-color: rgba(216, 112, 147, 0.25);
+    border-color: #ffb6c1;
+    transform: translateY(-1px);
+}
+
+.vinyl-track-btn.active {
+    background-color: #d87093;
+    color: #1a000d;
+    font-weight: bold;
+    box-shadow: 0 0 12px rgba(255, 182, 193, 0.5);
+}
+
+.track-artist {
+    font-size: 0.7rem;
+    opacity: 0.85;
+    white-space: nowrap;
+}
+
+.vinyl-controls-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.vinyl-stop-btn {
+    background: rgba(255, 182, 193, 0.12);
+    color: #ffb6c1;
+    border: 1px solid #d87093;
+    border-radius: 14px;
+    padding: 5px 14px;
+    font-family: 'Georgia', serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.vinyl-stop-btn:hover {
+    background: #ffb6c1;
+    color: #1a000d;
+}
+
+.messaging-hub {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    background-color: rgba(13, 0, 7, 0.88);
+    border: 1px solid #d87093;
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    max-width: 340px;
+    transition: all 0.3s ease;
+}
+
+.messaging-hub.minimized {
+    padding: 7px 13px;
+    border-radius: 20px;
+    gap: 0;
+    cursor: pointer;
+}
+
+.messaging-hub.minimized:hover {
+    background-color: rgba(42, 0, 20, 0.95);
+    box-shadow: 0 0 12px rgba(255, 182, 193, 0.4);
+}
+
+.messaging-hub.minimized .hub-body {
+    display: none;
+}
+
+.messaging-hub.minimized .hub-clear-btn {
+    display: none;
+}
+
+.hub-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    animation: fadeIn 0.25s ease;
+}
+
+.hub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hub-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffb6c1;
+    font-weight: bold;
+    opacity: 0.95;
+    white-space: nowrap;
+}
+
+.hub-toggle-icon {
+    display: inline-block;
+    font-size: 0.7rem;
+    margin-left: 4px;
+    transition: transform 0.25s ease;
+}
+
+.messaging-hub:not(.minimized) .hub-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.hub-clear-btn {
+    background: none;
+    border: none;
+    color: #ffb6c1;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0 2px;
+    transition: transform 0.2s ease, color 0.2s ease;
+    line-height: 1;
+}
+
+.hub-clear-btn:hover {
+    color: #ffffff;
+    transform: scale(1.2) rotate(15deg);
+}
+
+.hub-notice {
+    font-size: 0.7rem;
+    color: #ffc0cb;
+    opacity: 0.8;
+    font-style: italic;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    line-height: 1.25;
+}
+
+.hub-btn-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bottom-btn {
+    background-color: rgba(26, 0, 13, 0.9);
+    color: #ffb6c1;
+    border: 1px solid #d87093;
+    padding: 6px 12px;
+    font-family: 'Georgia', serif;
+    font-size: 0.75rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    text-align: left;
+}
+
+.bottom-btn:hover {
+    background-color: #ffb6c1;
+    color: #1a000d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+}
+
+.messaging-hub .secret-box {
+    margin: 0 0 4px 0;
+    border: 1px dashed #d87093;
+    background-color: rgba(26, 0, 13, 0.95);
+    color: #ffb6c1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.messaging-hub .box-close-btn {
+    color: #ffb6c1;
+}
+
+.particle {
+    position: fixed;
+    bottom: -50px;
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 1000;
+    animation: flyUp 3s linear forwards;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column;
     }
 
-    .secret-box img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 6px;
-        margin-top: 8px;
-        display: block;
+    .joey-side {
+        width: 100%;
+        padding: 60px 20px 60px 20px;
     }
 
-    .joey-side .secret-box {
-        border: 1px dashed #4a0e2e;
-        background-color: #ffc0cb;
-        color: #2b0017;
-    }
-
-    .joey-side .box-close-btn {
-        color: #2b0017;
-    }
-
-    .olli-side .secret-box {
-        border: 1px dashed #d87093;
-        background-color: #1a000d;
-        color: #ffb6c1;
-    }
-
-    .olli-side .box-close-btn {
-        color: #ffb6c1;
-    }
-
-    #secret-ewigkeit {
-        font-family: 'Georgia', serif;
-        font-style: italic;
-        line-height: 1.5;
-    }
-
-    .countdown-timer {
-        margin-top: 8px;
-        font-size: 0.9rem;
-        font-weight: bold;
-        color: #ffffff;
-        text-shadow: 0 0 6px #d87093;
-        line-height: 1.4;
+    .olli-side {
+        width: 100%;
+        padding: 60px 20px 100px 20px;
+        border-left: none;
+        border-top: 1px solid #2a0010;
     }
 
     .spell-input-container {
-        display: none;
-        margin-top: 12px;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-    }
-
-    .spell-input {
-        background-color: rgba(0, 0, 0, 0.4);
-        border: 1px dotted #d87093;
-        color: #ffc0cb;
-        font-family: 'Courier New', monospace;
-        font-size: 0.8rem;
-        padding: 4px 8px;
-        border-radius: 12px;
-        outline: none;
-        width: 140px;
-        text-align: center;
-        transition: all 0.3s ease;
-    }
-
-    .spell-input::placeholder {
-        color: #d87093;
-        opacity: 0.6;
-    }
-
-    .spell-input:focus {
-        border-style: solid;
-        box-shadow: 0 0 8px rgba(216, 112, 147, 0.5);
-        background-color: rgba(26, 0, 13, 0.8);
-        width: 160px;
-    }
-
-    .spell-submit-btn {
-        background: none;
-        border: none;
-        color: #ffb6c1;
-        cursor: pointer;
-        font-size: 0.9rem;
-        padding: 0;
-        transition: transform 0.2s ease;
-    }
-
-    .spell-submit-btn:hover {
-        transform: scale(1.25);
-    }
-
-    .mutmacher-container {
-        margin-top: 15px;
-        margin-bottom: 10px;
-    }
-
-    .mutmacher-btn-wrapper {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-    }
-
-    .mutmacher-btn {
-        background-color: #4a0e2e;
-        color: #ffb6c1;
-        border: 1px solid #ffb6c1;
-        padding: 10px 16px;
-        font-family: 'Georgia', serif;
-        font-size: 0.9rem;
-        border-radius: 20px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    .mutmacher-btn:hover {
-        background-color: #ffb6c1;
-        color: #1a000d;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
-    }
-
-    .mutmacher-clear-btn {
-        background-color: #4a0e2e;
-        color: #ffb6c1;
-        border: 1px solid #ffb6c1;
-        padding: 10px 12px;
-        font-size: 0.9rem;
-        border-radius: 50%;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .mutmacher-clear-btn:hover {
-        background-color: #ffb6c1;
-        color: #1a000d;
-        transform: scale(1.15) rotate(15deg);
-        box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
-    }
-
-    .mutmacher-text {
-        display: none;
-        margin: 12px auto 0 auto;
-        padding: 10px 14px;
-        max-width: 320px;
-        background-color: rgba(26, 0, 13, 0.85);
-        color: #ffc0cb;
-        border-radius: 10px;
-        font-style: italic;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        border: 1px solid #d87093;
-        animation: fadeIn 0.4s ease;
-        white-space: pre-line;
-        position: relative;
-        z-index: 101;
-    }
-
-    .footer-note {
-        font-size: 0.8rem;
-        margin-top: 15px;
-        opacity: 0.8;
-        letter-spacing: 1px;
     }
 
     .bottom-controls-wrapper {
-        position: fixed;
-        bottom: 12px;
-        left: 12px;
-        z-index: 101;
-        display: flex;
-        align-items: flex-end;
-        gap: 10px;
-        transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    body.night-active .bottom-controls-wrapper {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
+        bottom: 10px;
+        left: 10px;
+        right: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        max-width: calc(100vw - 72px);
     }
 
     .mini-vinyl-trigger {
-        position: fixed;
-        bottom: 12px;
-        right: 12px;
-        z-index: 104;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: radial-gradient(circle,
-            #1a000d 0%, #1a000d 10%,
-            #d87093 11%, #ffb6c1 28%, #d87093 34%,
-            #111111 35%, #222222 44%, #111111 53%,
-            #1e1e1e 62%, #111111 71%, #202020 82%,
-            #0a0a0a 96%, #d87093 100%);
-        border: 1.5px solid #d87093;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-        cursor: pointer;
-        transition: transform 0.3s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        user-select: none;
-        -webkit-user-select: none;
+        bottom: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
     }
 
-    .mini-vinyl-trigger:hover {
-        transform: scale(1.12) rotate(25deg);
-        box-shadow: 0 0 15px rgba(255, 182, 193, 0.7);
-    }
-
-    body.night-active .mini-vinyl-trigger {
-        border-color: #ffb6c1;
-        animation: vinylNightGlow 2.6s infinite ease-in-out;
-    }
-
-    .mini-vinyl-trigger.playing {
-        animation: spinVinyl 3.5s linear infinite !important;
-    }
-
-    @keyframes vinylNightGlow {
-        0%, 100% {
-            box-shadow: 0 0 10px rgba(216, 112, 147, 0.65), 0 0 22px rgba(255, 182, 193, 0.35);
-        }
-        50% {
-            box-shadow: 0 0 18px rgba(255, 182, 193, 0.95), 0 0 34px rgba(216, 112, 147, 0.75);
-        }
-    }
-
-    @keyframes spinVinyl {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
-
-    .vinyl-modal-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 1200;
-        background: rgba(8, 0, 5, 0.84);
-        backdrop-filter: blur(6px);
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        box-sizing: border-box;
-        animation: fadeIn 0.3s ease;
-    }
-
-    .vinyl-modal-backdrop.open {
-        display: flex;
-    }
-
-    .vinyl-player-card {
-        position: relative;
-        background: linear-gradient(165deg, rgba(26, 0, 13, 0.97) 0%, rgba(10, 10, 12, 0.98) 100%);
-        border: 1px solid #d87093;
-        border-radius: 22px;
-        padding: 22px 20px 20px 20px;
-        max-width: 390px;
-        width: 100%;
-        max-height: 92vh;
+    .messaging-hub:not(.minimized) {
+        width: calc(100vw - 20px);
+        max-width: none;
+        padding: 10px 12px;
+        max-height: 55vh;
         overflow-y: auto;
-        text-align: center;
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(216, 112, 147, 0.3);
-        color: #ffb6c1;
-    }
-
-    .vinyl-close-btn {
-        position: absolute;
-        top: 10px;
-        right: 14px;
-        background: none;
-        border: none;
-        color: #ffb6c1;
-        font-size: 1.4rem;
-        cursor: pointer;
-        line-height: 1;
-        opacity: 0.75;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .vinyl-close-btn:hover {
-        opacity: 1;
-        transform: scale(1.2);
-    }
-
-    .vinyl-header-title {
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        color: #ffb6c1;
-        margin: 0 0 4px 0;
-    }
-
-    .vinyl-mode-badge {
-        display: inline-block;
-        font-size: 0.72rem;
-        font-style: italic;
-        color: #ffc0cb;
-        opacity: 0.85;
-        margin-bottom: 14px;
-    }
-
-    .turntable-stage {
-        position: relative;
-        width: 210px;
-        height: 210px;
-        margin: 0 auto 14px auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .big-vinyl-disc {
-        width: 196px;
-        height: 196px;
-        border-radius: 50%;
-        background:
-            repeating-radial-gradient(
-                circle at center,
-                #111111 0px,
-                #111111 3px,
-                #1f1f1f 4px,
-                #141414 6px
-            );
-        border: 2px solid #2e2e2e;
-        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.9), 0 0 18px rgba(216, 112, 147, 0.25);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-    }
-
-    .big-vinyl-disc::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background: conic-gradient(
-            from 35deg,
-            transparent 0deg,
-            rgba(255, 182, 193, 0.14) 30deg,
-            transparent 65deg,
-            transparent 180deg,
-            rgba(255, 182, 193, 0.12) 215deg,
-            transparent 250deg
-        );
-        pointer-events: none;
-    }
-
-    .big-vinyl-disc.spinning {
-        animation: spinVinyl 4s linear infinite;
-    }
-
-    .vinyl-center-label {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #ffb6c1 0%, #d87093 85%, #9e3f61 100%);
-        border: 2px solid #4a0e2e;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: #1a000d;
-        font-weight: bold;
-        font-size: 0.62rem;
-        letter-spacing: 0.5px;
         box-sizing: border-box;
-        padding: 4px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .vinyl-center-label span {
-        display: block;
-        line-height: 1.15;
-    }
-
-    .vinyl-spindle {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: #0d0d0d;
-        border: 1.5px solid #ffb6c1;
-        margin: 3px auto;
-    }
-
-    .vinyl-tonearm {
-        position: absolute;
-        top: 4px;
-        right: -6px;
-        width: 14px;
-        height: 112px;
-        transform-origin: 7px 10px;
-        transform: rotate(-18deg);
-        transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        z-index: 5;
-        pointer-events: none;
-    }
-
-    .vinyl-tonearm.on-record {
-        transform: rotate(22deg);
-    }
-
-    .tonearm-base {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #ffb6c1, #8a3854);
-        border: 1px solid #1a000d;
-        margin-left: -2px;
-    }
-
-    .tonearm-rod {
-        width: 3px;
-        height: 82px;
-        background: linear-gradient(90deg, #cccccc, #ffffff, #999999);
-        margin: 0 auto;
-        border-radius: 2px;
-    }
-
-    .tonearm-head {
-        width: 9px;
-        height: 14px;
-        background: #d87093;
-        border: 1px solid #ffb6c1;
-        border-radius: 2px;
-        margin: 0 auto;
-        transform: rotate(18deg);
-    }
-
-    .vinyl-now-playing {
-        font-size: 0.82rem;
-        color: #ffffff;
-        min-height: 1.3em;
-        margin-bottom: 12px;
-        font-style: italic;
-        text-shadow: 0 0 8px rgba(216, 112, 147, 0.6);
-    }
-
-    .vinyl-tracklist {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        margin-bottom: 12px;
-    }
-
-    .vinyl-track-btn {
-        background-color: rgba(26, 0, 13, 0.85);
-        color: #ffb6c1;
-        border: 1px solid #d87093;
-        border-radius: 12px;
-        padding: 8px 12px;
-        font-family: 'Georgia', serif;
-        font-size: 0.8rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        text-align: left;
-        gap: 8px;
-    }
-
-    .vinyl-track-btn:hover {
-        background-color: rgba(216, 112, 147, 0.25);
-        border-color: #ffb6c1;
-        transform: translateY(-1px);
-    }
-
-    .vinyl-track-btn.active {
-        background-color: #d87093;
-        color: #1a000d;
-        font-weight: bold;
-        box-shadow: 0 0 12px rgba(255, 182, 193, 0.5);
-    }
-
-    .track-artist {
-        font-size: 0.7rem;
-        opacity: 0.85;
-        white-space: nowrap;
-    }
-
-    .vinyl-controls-row {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .vinyl-stop-btn {
-        background: rgba(255, 182, 193, 0.12);
-        color: #ffb6c1;
-        border: 1px solid #d87093;
-        border-radius: 14px;
-        padding: 5px 14px;
-        font-family: 'Georgia', serif;
-        font-size: 0.75rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .vinyl-stop-btn:hover {
-        background: #ffb6c1;
-        color: #1a000d;
-    }
-
-    .messaging-hub {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        background-color: rgba(13, 0, 7, 0.88);
-        border: 1px solid #d87093;
-        padding: 10px 14px;
-        border-radius: 16px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-        backdrop-filter: blur(4px);
-        max-width: 340px;
-        transition: all 0.3s ease;
-    }
-
-    .messaging-hub.minimized {
-        padding: 7px 13px;
-        border-radius: 20px;
-        gap: 0;
-        cursor: pointer;
-    }
-
-    .messaging-hub.minimized:hover {
-        background-color: rgba(42, 0, 20, 0.95);
-        box-shadow: 0 0 12px rgba(255, 182, 193, 0.4);
-    }
-
-    .messaging-hub.minimized .hub-body {
-        display: none;
-    }
-
-    .messaging-hub.minimized .hub-clear-btn {
-        display: none;
-    }
-
-    .hub-body {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        width: 100%;
-        animation: fadeIn 0.25s ease;
-    }
-
-    .hub-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        gap: 10px;
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none;
-    }
-
-    .hub-title {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        color: #ffb6c1;
-        font-weight: bold;
-        opacity: 0.95;
-        white-space: nowrap;
-    }
-
-    .hub-toggle-icon {
-        display: inline-block;
-        font-size: 0.7rem;
-        margin-left: 4px;
-        transition: transform 0.25s ease;
-    }
-
-    .messaging-hub:not(.minimized) .hub-toggle-icon {
-        transform: rotate(180deg);
-    }
-
-    .hub-clear-btn {
-        background: none;
-        border: none;
-        color: #ffb6c1;
-        cursor: pointer;
-        font-size: 0.85rem;
-        padding: 0 2px;
-        transition: transform 0.2s ease, color 0.2s ease;
-        line-height: 1;
-    }
-
-    .hub-clear-btn:hover {
-        color: #ffffff;
-        transform: scale(1.2) rotate(15deg);
-    }
-
-    .hub-notice {
-        font-size: 0.7rem;
-        color: #ffc0cb;
-        opacity: 0.8;
-        font-style: italic;
-        margin-top: 2px;
-        margin-bottom: 4px;
-        line-height: 1.25;
-    }
-
-    .hub-btn-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
     }
 
     .bottom-btn {
-        background-color: rgba(26, 0, 13, 0.9);
-        color: #ffb6c1;
-        border: 1px solid #d87093;
-        padding: 6px 12px;
-        font-family: 'Georgia', serif;
+        font-size: 0.7rem;
+        padding: 5px 8px;
+    }
+
+    .moon {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        left: 15px;
+    }
+
+    .bloodmoon-toast, .moon-whisper-toast {
+        top: 70px;
+        left: 15px;
+        max-width: 225px;
+        font-size: 0.78rem;
+    }
+
+    .heaven-star {
+        top: 24%;
+        left: 88%;
+    }
+
+    .darkness-star {
+        top: 74%;
+        left: 91%;
+    }
+
+    .advent-banner {
+        top: 12px;
         font-size: 0.75rem;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-        text-align: left;
+        padding: 5px 10px;
+        gap: 5px;
     }
-
-    .bottom-btn:hover {
-        background-color: #ffb6c1;
-        color: #1a000d;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
-    }
-
-    .messaging-hub .secret-box {
-        margin: 0 0 4px 0;
-        border: 1px dashed #d87093;
-        background-color: rgba(26, 0, 13, 0.95);
-        color: #ffb6c1;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .messaging-hub .box-close-btn {
-        color: #ffb6c1;
-    }
-
-    .particle {
-        position: fixed;
-        bottom: -50px;
-        font-size: 2rem;
-        pointer-events: none;
-        z-index: 1000;
-        animation: flyUp 3s linear forwards;
-    }
-
-    @keyframes flyUp {
-        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-        100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(-5px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 768px) {
-        .split-container {
-            flex-direction: column;
-        }
-        .joey-side {
-            width: 100%;
-            padding: 60px 20px 60px 20px;
-        }
-        .olli-side {
-            width: 100%;
-            padding: 60px 20px 100px 20px;
-            border-left: none;
-            border-top: 1px solid #2a0010;
-        }
-        .spell-input-container {
-            display: flex;
-        }
-        .bottom-controls-wrapper {
-            bottom: 10px;
-            left: 10px;
-            right: auto;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 8px;
-            max-width: calc(100vw - 72px);
-        }
-        .mini-vinyl-trigger {
-            bottom: 10px;
-            right: 10px;
-            width: 40px;
-            height: 40px;
-        }
-        .messaging-hub:not(.minimized) {
-            width: calc(100vw - 20px);
-            max-width: none;
-            padding: 10px 12px;
-            max-height: 55vh;
-            overflow-y: auto;
-            box-sizing: border-box;
-        }
-        .bottom-btn {
-            font-size: 0.7rem;
-            padding: 5px 8px;
-        }
-        .moon {
-            width: 45px;
-            height: 45px;
-            top: 15px;
-            left: 15px;
-        }
-        .bloodmoon-toast, .moon-whisper-toast {
-            top: 70px;
-            left: 15px;
-            max-width: 225px;
-            font-size: 0.78rem;
-        }
-        .heaven-star {
-            top: 24%;
-            left: 88%;
-        }
-        .darkness-star {
-            top: 74%;
-            left: 91%;
-        }
-        .advent-banner {
-            top: 12px;
-            font-size: 0.88rem;
-            padding: 8px 16px;
-            gap: 8px;
-        }
-    }
+}
 </style>
 </head>
 <body>
-
 <!-- ADVENTS-BANNER (PROMINENT & GROSS) -->
 <a href="advent.html" class="advent-banner" id="advent-banner" title="Zum Adventskalender 🎄✨">
-    <span class="advent-sparkle">❄️</span>
-    <span>✦ Joeys Advents-Zauber ✦</span>
-    <span class="advent-sparkle">✨</span>
+<span class="advent-sparkle">❄️</span>
+<span>✦ Joeys Advents-Zauber ✦</span>
+<span class="advent-sparkle">✨</span>
 </a>
-
 <!-- NACHTMODUS EFFEKT & STERNENHIMMEL -->
 <div id="night-overlay">
-    <div class="moon" id="interactive-moon" title="Tippe mich an oder halte mich gedrückt..."></div>
-    
-    <!-- ZWEI BESONDERE PORTAL-STERNE -->
-    <div class="portal-star heaven-star" id="heaven-portal-star" title="✦"></div>
-    <div class="portal-star darkness-star" id="darkness-portal-star" title="✦"></div>
-    
-    <div class="star-field" id="star-field"></div>
-</div>
+<div class="moon" id="interactive-moon" title="Tippe mich an oder halte mich gedrückt..."></div>
 
+<!-- ZWEI BESONDERE PORTAL-STERNE -->
+<div class="portal-star heaven-star" id="heaven-portal-star" title="✦"></div>
+<div class="portal-star darkness-star" id="darkness-portal-star" title="✦"></div>
+
+<div class="star-field" id="star-field"></div>
+</div>
 <!-- NACHTMODUS BUTTON (Ganz oben rechts) -->
 <button class="night-mode-btn" onclick="toggleNightMode()">🌙 Nachtmodus auslösen</button>
-
 <div class="split-container">
-    <!-- LINKE SEITE: JOEY -->
-    <div class="joey-side">
-        <h1>J<span class="interactive-letter" onclick="toggleSecret('secret-sweet')" title="???">O</span>EY</h1>
-        
-        <div id="secret-sweet" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-sweet')">×</span>
-            <strong>Sweet Dreams my Baby 🖤. Have them at night and day ✨</strong>
-            <img src="sweetdark.jpg" alt="Sweet Dreams">
-        </div>
-
-        <div class="interactive-symbol" onclick="toggleSecret('secret-gamer')" title="???">🦇</div>
-        
-        <div id="secret-gamer" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-gamer')">×</span>
-            <strong>[SECRET LEVEL UNLOCKED] 🏆</strong><br><br>
-            Belohnung: +1000 Liebe!<br>
-            Du bist für immer mein liebster Player 2.
-        </div>
-
-        <pre class="ascii-art">
+<!-- LINKE SEITE: JOEY -->
+<div class="joey-side">
+    <h1>J<span class="interactive-letter" onclick="toggleSecret('secret-sweet')" title="???">O</span>EY</h1>
+    
+    <div id="secret-sweet" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-sweet')">×</span>
+        <strong>Sweet Dreams my Baby 🖤. Have them at night and day ✨</strong>
+        <img src="sweetdark.jpg" alt="Sweet Dreams">
+    </div>
+    <div class="interactive-symbol" onclick="toggleSecret('secret-gamer')" title="???">🦇</div>
+    
+    <div id="secret-gamer" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-gamer')">×</span>
+        <strong>[SECRET LEVEL UNLOCKED] 🏆</strong><br><br>
+        Belohnung: +1000 Liebe!<br>
+        Du bist für immer mein liebster Player 2.
+    </div>
+    <pre class="ascii-art">
 Setting the darkness light
      /^\     /^\
     (   )   (   )
@@ -1349,42 +1355,36 @@ Setting the darkness light
         \   /
          \ /
           '
-        </pre>
-
-        <p class="message">
-            "Du bist das schönste Licht in meiner Dunkelheit. 
-            Egal wo du bist, dieser Ort gehört nur dir."
-        </p>
-
-        <div class="footer-note">✦ Forever Yours ✦</div>
-
-        <div class="mutmacher-container">
-            <div class="mutmacher-btn-wrapper">
-                <button class="mutmacher-btn" onclick="zeigeMutmacher()">
-                    Klick für deinen Mutmacher des Tages ☕✨
-                </button>
-                <button class="mutmacher-clear-btn" onclick="schliesseMutmacher()" title="Kasten aufräumen">
-                    🧹
-                </button>
-            </div>
-            <div id="mutmacher-box" class="mutmacher-text"></div>
+    </pre>
+    <p class="message">
+        "Du bist das schönste Licht in meiner Dunkelheit. 
+        Egal wo du bist, dieser Ort gehört nur dir."
+    </p>
+    <div class="footer-note">✦ Forever Yours ✦</div>
+    <div class="mutmacher-container">
+        <div class="mutmacher-btn-wrapper">
+            <button class="mutmacher-btn" onclick="zeigeMutmacher()">
+                Klick für deinen Mutmacher des Tages ☕✨
+            </button>
+            <button class="mutmacher-clear-btn" onclick="schliesseMutmacher()" title="Kasten aufräumen">
+                🧹
+            </button>
         </div>
+        <div id="mutmacher-box" class="mutmacher-text"></div>
     </div>
-
-    <!-- RECHTE SEITE: OLLI -->
-    <div class="olli-side">
-        <h1>Olli</h1>
-        
-        <div class="interactive-symbol" onclick="toggleSecret('secret-hacker')" title="???">🕸️</div>
-
-        <div id="secret-hacker" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-hacker')">×</span>
-            <strong>[SYSTEM OVERRIDE]</strong><br><br>
-            > Du hast mein System gehackt.<br>
-            > Error 404: Joey not found anywhere else.
-        </div>
-
-        <pre class="ascii-art">
+</div>
+<!-- RECHTE SEITE: OLLI -->
+<div class="olli-side">
+    <h1>Olli</h1>
+    
+    <div class="interactive-symbol" onclick="toggleSecret('secret-hacker')" title="???">🕸️</div>
+    <div id="secret-hacker" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-hacker')">×</span>
+        <strong>[SYSTEM OVERRIDE]</strong><br><br>
+        > Du hast mein System gehackt.<br>
+        > Error 404: Joey not found anywhere else.
+    </div>
+    <pre class="ascii-art">
   /^\     /^\
  (   )   (   )
   \   \ /   /
@@ -1393,839 +1393,828 @@ Setting the darkness light
      \   /
       \ /
        '
-        </pre>
-
-        <div class="interactive-text" onclick="toggleSecret('secret-kuss')" title="Klick mich!">🖤 O & J 🖤</div>
-
-        <div id="secret-kuss" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-kuss')">×</span>
-            <strong>[MESSAGE RECEIVED] ☕🖤</strong><br><br>
-            P.S.: Wenn du das hier gefunden hast, schuldest du mir sofort einen Kuss (und deinen nächsten Kaffee)!
-        </div>
-
-        <p class="message">
-            "Diese Seite steht im Internet wie meine <span class="interactive-word" onclick="toggleSecret('secret-hint')" title="???">Liebe</span> zu dir: 
-            Dauerhaft, unvergänglich und nur für dich."
-        </p>
-
-        <!-- HINWEIS-BOX FÜR DIE CHEAT-CODES MIT SUBTILEM EINGABEFELD (NUR MOBIL) -->
-        <div id="secret-hint" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-hint')">×</span>
-            <strong>[SPELLBOOK UNLOCKED] 🔮✨</strong><br><br>
-            Type in the name of your love... to become alive! 🖤
-            
-            <div class="spell-input-container">
-                <input type="text" id="spell-field" class="spell-input" placeholder="[ Enter spell... ]" autocomplete="off" onkeydown="checkSpellInput(event)">
-                <button class="spell-submit-btn" onclick="submitSpellInput()" title="Zauber wirken">✨</button>
-            </div>
-        </div>
-
-        <div class="footer-note">
-            ✦ In <span class="interactive-love-footer" onclick="toggleLoveCounter()" title="???">Love</span> & Darkness <span class="interactive-star" onclick="toggleSecret('secret-ewigkeit')" title="???">✦</span>
-        </div>
-
-        <!-- VERSTECKTER BEZIEHUNGS-COUNTDOWN -->
-        <div id="secret-countdown" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-countdown')">×</span>
-            <strong>[UNSER ZEITSTRAHL] ⏳🖤</strong><br><br>
-            Seit dem Amphi (26.7.2026) um 11:00 Uhr gehören wir zusammen:<br>
-            <div id="love-counter-display" class="countdown-timer">Berechne...</div>
-        </div>
-
-        <div id="secret-ewigkeit" class="secret-box">
-            <span class="box-close-btn" onclick="closeSingleSecret('secret-ewigkeit')">×</span>
-            "Liebste, selbst wenn ich diese Welt verlassen haben sollte: wir sind mehr, als wir wissen. Mein Herz und Meine Seele werden niemals vergehen. Das Feuer in mir wird alle Zeiten überdauern... ich warte auf Dich, egal wo ich bin. Halte durch, habe Anteil am Leben.. bis wir uns wiedersehen."
-            <img src="saddark.jpg" alt="Für die Ewigkeit">
+    </pre>
+    <div class="interactive-text" onclick="toggleSecret('secret-kuss')" title="Klick mich!">🖤 O & J 🖤</div>
+    <div id="secret-kuss" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-kuss')">×</span>
+        <strong>[MESSAGE RECEIVED] ☕🖤</strong><br><br>
+        P.S.: Wenn du das hier gefunden hast, schuldest du mir sofort einen Kuss (und deinen nächsten Kaffee)!
+    </div>
+    <p class="message">
+        "Diese Seite steht im Internet wie meine <span class="interactive-word" onclick="toggleSecret('secret-hint')" title="???">Liebe</span> zu dir: 
+        Dauerhaft, unvergänglich und nur für dich."
+    </p>
+    <!-- HINWEIS-BOX FÜR DIE CHEAT-CODES MIT SUBTILEM EINGABEFELD (NUR MOBIL) -->
+    <div id="secret-hint" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-hint')">×</span>
+        <strong>[SPELLBOOK UNLOCKED] 🔮✨</strong><br><br>
+        Type in the name of your love... to become alive! 🖤
+        
+        <div class="spell-input-container">
+            <input type="text" id="spell-field" class="spell-input" placeholder="[ Enter spell... ]" autocomplete="off" onkeydown="checkSpellInput(event)">
+            <button class="spell-submit-btn" onclick="submitSpellInput()" title="Zauber wirken">✨</button>
         </div>
     </div>
+    <div class="footer-note">
+        ✦ In <span class="interactive-love-footer" onclick="toggleLoveCounter()" title="???">Love</span> & Darkness <span class="interactive-star" onclick="toggleSecret('secret-ewigkeit')" title="???">✦</span>
+    </div>
+    <!-- VERSTECKTER BEZIEHUNGS-COUNTDOWN -->
+    <div id="secret-countdown" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-countdown')">×</span>
+        <strong>[UNSER ZEITSTRAHL] ⏳🖤</strong><br><br>
+        Seit dem Amphi (26.7.2026) um 11:00 Uhr gehören wir zusammen:<br>
+        <div id="love-counter-display" class="countdown-timer">Berechne...</div>
+    </div>
+    <div id="secret-ewigkeit" class="secret-box">
+        <span class="box-close-btn" onclick="closeSingleSecret('secret-ewigkeit')">×</span>
+        "Liebste, selbst wenn ich diese Welt verlassen haben sollte: wir sind mehr, als wir wissen. Mein Herz und Meine Seele werden niemals vergehen. Das Feuer in mir wird alle Zeiten überdauern... ich warte auf Dich, egal wo ich bin. Halte durch, habe Anteil am Leben.. bis wir uns wiedersehen."
+        <img src="saddark.jpg" alt="Für die Ewigkeit">
+    </div>
 </div>
-
+</div>
 <!-- UNTERE BUTTONS CONTAINER -->
 <div class="bottom-controls-wrapper">
-    <!-- INSTANT SIGNAL HUB -->
-    <div class="messaging-hub minimized" id="instant-signal-hub">
-        <div class="hub-header" onclick="toggleSignalHub()">
-            <span class="hub-title" id="hub-title-text">Instant Signal Hub.. <span class="hub-toggle-icon">▴</span></span>
-            <button class="hub-clear-btn" onclick="event.stopPropagation(); minimizeSignalHub()" title="Hub minimieren">✕</button>
+<!-- INSTANT SIGNAL HUB -->
+<div class="messaging-hub minimized" id="instant-signal-hub">
+    <div class="hub-header" onclick="toggleSignalHub()">
+        <span class="hub-title" id="hub-title-text">Instant Signal Hub.. <span class="hub-toggle-icon">▴</span></span>
+        <button class="hub-clear-btn" onclick="event.stopPropagation(); minimizeSignalHub()" title="Hub minimieren">✕</button>
+    </div>
+    
+    <div class="hub-body">
+        <div class="hub-notice">
+            📡 <em>Magische-Direktverbindung zu Ollis Handy: Ein Klick schickt ihm ein lautloses Echtzeit-Signal! ✨</em>
         </div>
-        
-        <div class="hub-body">
-            <div class="hub-notice">
-                📡 <em>Magische-Direktverbindung zu Ollis Handy: Ein Klick schickt ihm ein lautloses Echtzeit-Signal! ✨</em>
-            </div>
-
-            <div id="secret-kaffee" class="secret-box">
-                <span class="box-close-btn" onclick="closeSingleSecret('secret-kaffee')">×</span>
-                <strong>[ALERT] Schwere systemkritische Warnung! ☕🚨</strong><br><br>
-                Der Koffein-Spiegel von Joey ist gefährlich niedrig.<br>
-                Olli wurde via Satellit informed und ist auf dem Weg in die Küche!<b> Try it! 😉</b>
-            </div>
-
-            <div id="secret-vermissen" class="secret-box">
-                <span class="box-close-btn" onclick="closeSingleSecret('secret-vermissen')">×</span>
-                <strong>[HERZSCHLAG ÜBERTRAGEN] 🖤✨</strong><br><br>
-                Dein Gefühl, den Kopf an Ollis Schulter zu legen, ist sanft durch den Raum geschwebt...<br>
-                Olli hat den Impuls empfangen!
-            </div>
-
-            <div id="secret-mut" class="secret-box">
-                <span class="box-close-btn" onclick="closeSingleSecret('secret-mut')">×</span>
-                <strong>[FELS IN DER BRANDUNG AKTIVIERT] 🛡️✨</strong><br><br>
-                Signal gesendet! Dein Fels hat die Nachricht erhalten und schickt dir sofort stärkende Gedanken!
-            </div>
-
-            <div id="secret-koop" class="secret-box">
-                <span class="box-close-btn" onclick="closeSingleSecret('secret-koop')">×</span>
-                <strong>[CO-OP EINLADUNG GESENDET] 🎮🖤</strong><br><br>
-                Player 2 hat den Controller bereit! Olli hat die Anfrage erhalten und macht sich bereit für eure Runde!
-            </div>
-
-            <div class="hub-btn-grid">
-                <button class="bottom-btn" onclick="kaffeeNotfallKlick()">☕ NOTFALL: <br>KAFFEE LEER</button>
-                <button class="bottom-btn" onclick="vermissenKlick()">Kopf an Ollis<br> Schulter legen 🫂</button>
-                <button class="bottom-btn" onclick="mutKlick()">🛡️ Brauche kurz Mut</button>
-                <button class="bottom-btn" onclick="koopKlick()">🎮 Koop-Runde?</button>
-            </div>
+        <div id="secret-kaffee" class="secret-box">
+            <span class="box-close-btn" onclick="closeSingleSecret('secret-kaffee')">×</span>
+            <strong>[ALERT] Schwere systemkritische Warnung! ☕🚨</strong><br><br>
+            Der Koffein-Spiegel von Joey ist gefährlich niedrig.<br>
+            Olli wurde via Satellit informed und ist auf dem Weg in die Küche!<b> Try it! 😉</b>
+        </div>
+        <div id="secret-vermissen" class="secret-box">
+            <span class="box-close-btn" onclick="closeSingleSecret('secret-vermissen')">×</span>
+            <strong>[HERZSCHLAG ÜBERTRAGEN] 🖤✨</strong><br><br>
+            Dein Gefühl, den Kopf an Ollis Schulter zu legen, ist sanft durch den Raum geschwebt...<br>
+            Olli hat den Impuls empfangen!
+        </div>
+        <div id="secret-mut" class="secret-box">
+            <span class="box-close-btn" onclick="closeSingleSecret('secret-mut')">×</span>
+            <strong>[FELS IN DER BRANDUNG AKTIVIERT] 🛡️✨</strong><br><br>
+            Signal gesendet! Dein Fels hat die Nachricht erhalten und schickt dir sofort stärkende Gedanken!
+        </div>
+        <div id="secret-koop" class="secret-box">
+            <span class="box-close-btn" onclick="closeSingleSecret('secret-koop')">×</span>
+            <strong>[CO-OP EINLADUNG GESENDET] 🎮🖤</strong><br><br>
+            Player 2 hat den Controller bereit! Olli hat die Anfrage erhalten und macht sich bereit für eure Runde!
+        </div>
+        <div class="hub-btn-grid">
+            <button class="bottom-btn" onclick="kaffeeNotfallKlick()">☕ NOTFALL: <br>KAFFEE LEER</button>
+            <button class="bottom-btn" onclick="vermissenKlick()">Kopf an Ollis<br> Schulter legen 🫂</button>
+            <button class="bottom-btn" onclick="mutKlick()">🛡️ Brauche kurz Mut</button>
+            <button class="bottom-btn" onclick="koopKlick()">🎮 Koop-Runde?</button>
         </div>
     </div>
 </div>
-
+</div>
 <!-- MINI-SCHALLPLATTE UNTEN RECHTS -->
 <div class="mini-vinyl-trigger" id="mini-vinyl-btn" onclick="openVinylModal()" title="Geheime Schallplatte auflegen 🖤"></div>
-
 <!-- GROßER SCHALLPLATTENSPIELER OVERLAY -->
 <div class="vinyl-modal-backdrop" id="vinyl-modal" onclick="handleVinylBackdropClick(event)">
-    <div class="vinyl-player-card">
-        <button class="vinyl-close-btn" onclick="closeVinylModal()" title="Plattenspieler schließen">×</button>
-        <div class="vinyl-header-title">✦ Olli & Joey Vinyl ✦</div>
-        <div class="vinyl-mode-badge" id="vinyl-mode-subtitle">Tages-Pressung · Original Vinyl</div>
-
-        <div class="turntable-stage">
-            <div class="big-vinyl-disc" id="big-vinyl-disc">
-                <div class="vinyl-center-label">
-                    <span>O & J</span>
-                    <div class="vinyl-spindle"></div>
-                    <span id="vinyl-label-edition">33 RPM</span>
-                </div>
-            </div>
-            <div class="vinyl-tonearm" id="vinyl-tonearm">
-                <div class="tonearm-base"></div>
-                <div class="tonearm-rod"></div>
-                <div class="tonearm-head"></div>
+<div class="vinyl-player-card">
+    <button class="vinyl-close-btn" onclick="closeVinylModal()" title="Plattenspieler schließen">×</button>
+    <div class="vinyl-header-title">✦ Olli & Joey Vinyl ✦</div>
+    <div class="vinyl-mode-badge" id="vinyl-mode-subtitle">Tages-Pressung · Original Vinyl</div>
+    <div class="turntable-stage">
+        <div class="big-vinyl-disc" id="big-vinyl-disc">
+            <div class="vinyl-center-label">
+                <span>O & J</span>
+                <div class="vinyl-spindle"></div>
+                <span id="vinyl-label-edition">33 RPM</span>
             </div>
         </div>
-
-        <div class="vinyl-now-playing" id="vinyl-now-playing">Wähle einen Song für die Nadel...</div>
-
-        <div class="vinyl-tracklist" id="vinyl-tracklist"></div>
-
-        <div class="vinyl-controls-row">
-            <button class="vinyl-stop-btn" onclick="stopVinylPlayback()">⏹ Nadel anheben</button>
+        <div class="vinyl-tonearm" id="vinyl-tonearm">
+            <div class="tonearm-base"></div>
+            <div class="tonearm-rod"></div>
+            <div class="tonearm-head"></div>
         </div>
     </div>
+    <div class="vinyl-now-playing" id="vinyl-now-playing">Wähle einen Song für die Nadel...</div>
+    <div class="vinyl-tracklist" id="vinyl-tracklist"></div>
+    <div class="vinyl-controls-row">
+        <button class="vinyl-stop-btn" onclick="stopVinylPlayback()">⏹ Nadel anheben</button>
+    </div>
 </div>
-
+</div>
 <script>
-    // TELEGRAM BOT CONFIGURATION
-    const TELEGRAM_BOT_TOKEN = "9299756470:AAHVYBpwYeGGTzFuCwnz3j5S_tbPix1cQ0M";
-    const TELEGRAM_CHAT_ID = "1811252429";
+// TELEGRAM BOT CONFIGURATION
+const TELEGRAM_BOT_TOKEN = "9299756470:AAHVYBpwYeGGTzFuCwnz3j5S_tbPix1cQ0M";
+const TELEGRAM_CHAT_ID = "1811252429";
 
-    // 2. TELEGRAM BOT (Geheime Entdeckungen)
-    const SECRET_BOT_TOKEN = "9229290406:AAFQfyb2i0s3TAZZILTzdSO3zK-Sh2OUfyw";
+// 2. TELEGRAM BOT (Geheime Entdeckungen)
+const SECRET_BOT_TOKEN = "9229290406:AAFQfyb2i0s3TAZZILTzdSO3zK-Sh2OUfyw";
 
-    let hubAutoMinimizeTimer = null;
+let hubAutoMinimizeTimer = null;
 
-    function toggleSignalHub() {
-        const hub = document.getElementById("instant-signal-hub");
-        const titleEl = document.getElementById("hub-title-text");
-        if (!hub) return;
+function toggleSignalHub() {
+    const hub = document.getElementById("instant-signal-hub");
+    const titleEl = document.getElementById("hub-title-text");
+    if (!hub) return;
 
-        clearTimeout(hubAutoMinimizeTimer);
-        const isMinimized = hub.classList.toggle("minimized");
-        if (isMinimized) {
-            schliesseHubBoxen();
-            titleEl.innerHTML = 'Instant Signal Hub.. <span class="hub-toggle-icon">▴</span>';
-        } else {
-            titleEl.innerHTML = '✦ Instant Signal Hub ✦ <span class="hub-toggle-icon">▴</span>';
-        }
-    }
+    clearTimeout(hubAutoMinimizeTimer);
 
-    function minimizeSignalHub() {
-        const hub = document.getElementById("instant-signal-hub");
-        const titleEl = document.getElementById("hub-title-text");
-        if (!hub) return;
-
-        clearTimeout(hubAutoMinimizeTimer);
+    const isMinimized = hub.classList.toggle("minimized");
+    if (isMinimized) {
         schliesseHubBoxen();
-        hub.classList.add("minimized");
         titleEl.innerHTML = 'Instant Signal Hub.. <span class="hub-toggle-icon">▴</span>';
+    } else {
+        titleEl.innerHTML = '✦ Instant Signal Hub ✦ <span class="hub-toggle-icon">▴</span>';
     }
+}
 
-    function scheduleHubAutoMinimize() {
-        clearTimeout(hubAutoMinimizeTimer);
-        hubAutoMinimizeTimer = setTimeout(function() {
-            minimizeSignalHub();
-        }, 6000);
+function minimizeSignalHub() {
+    const hub = document.getElementById("instant-signal-hub");
+    const titleEl = document.getElementById("hub-title-text");
+    if (!hub) return;
+
+    clearTimeout(hubAutoMinimizeTimer);
+    schliesseHubBoxen();
+    hub.classList.add("minimized");
+    titleEl.innerHTML = 'Instant Signal Hub.. <span class="hub-toggle-icon">▴</span>';
+}
+
+function scheduleHubAutoMinimize() {
+    clearTimeout(hubAutoMinimizeTimer);
+    hubAutoMinimizeTimer = setTimeout(function() {
+        minimizeSignalHub();
+    }, 6000);
+}
+
+function sendeTelegramNachricht(text) {
+    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+        const nachricht = encodeURIComponent(text);
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${nachricht}`;
+        fetch(url).catch(err => console.log("Telegram Benachrichtigung abgefangen:", err));
     }
+}
 
-    function sendeTelegramNachricht(text) {
-        if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
-            const nachricht = encodeURIComponent(text);
-            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${nachricht}`;
-            fetch(url).catch(err => console.log("Telegram Benachrichtigung abgefangen:", err));
-        }
+function sendeSecretTelegramNachricht(text) {
+    if (SECRET_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+        const nachricht = encodeURIComponent(text);
+        const url = `https://api.telegram.org/bot${SECRET_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${nachricht}`;
+        return fetch(url).catch(err => console.log("Secret-Bot Benachrichtigung abgefangen:", err));
     }
+    return Promise.resolve();
+}
 
-    function sendeSecretTelegramNachricht(text) {
-        if (SECRET_BOT_TOKEN && TELEGRAM_CHAT_ID) {
-            const nachricht = encodeURIComponent(text);
-            const url = `https://api.telegram.org/bot${SECRET_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${nachricht}`;
-            return fetch(url).catch(err => console.log("Secret-Bot Benachrichtigung abgefangen:", err));
-        }
-        return Promise.resolve();
-    }
+function kaffeeNotfallKlick() {
+    toggleSecret('secret-kaffee');
+    sendeTelegramNachricht("☕🚨 NOTFALL: Joey hat einen leeren Kaffee gemeldet! Ab in die Küche!");
+    scheduleHubAutoMinimize();
+}
 
-    function kaffeeNotfallKlick() {
-        toggleSecret('secret-kaffee');
-        sendeTelegramNachricht("☕🚨 NOTFALL: Joey hat einen leeren Kaffee gemeldet! Ab in die Küche!");
-        scheduleHubAutoMinimize();
-    }
+function vermissenKlick() {
+    toggleSecret('secret-vermissen');
+    sendeTelegramNachricht("🖤 Joey denkt gerade an dich und legt den Kopf an deine Schulter.");
+    scheduleHubAutoMinimize();
+}
 
-    function vermissenKlick() {
-        toggleSecret('secret-vermissen');
-        sendeTelegramNachricht("🖤 Joey denkt gerade an dich und legt den Kopf an deine Schulter.");
-        scheduleHubAutoMinimize();
-    }
+function mutKlick() {
+    toggleSecret('secret-mut');
+    sendeTelegramNachricht("🛡️⚡ Joey braucht gerade eine Portion Mut von ihrem Fels. Schick ihr kurz was Liebes!");
+    scheduleHubAutoMinimize();
+}
 
-    function mutKlick() {
-        toggleSecret('secret-mut');
-        sendeTelegramNachricht("🛡️⚡ Joey braucht gerade eine Portion Mut von ihrem Fels. Schick ihr kurz was Liebes!");
-        scheduleHubAutoMinimize();
-    }
+function koopKlick() {
+    toggleSecret('secret-koop');
+    sendeTelegramNachricht("🎮👾 Player 2 fragt an: Lust auf eine Koop-Runde?");
+    scheduleHubAutoMinimize();
+}
 
-    function koopKlick() {
-        toggleSecret('secret-koop');
-        sendeTelegramNachricht("🎮👾 Player 2 fragt an: Lust auf eine Koop-Runde?");
-        scheduleHubAutoMinimize();
-    }
-
-    function toggleSecret(id) {
-        var targetBox = document.getElementById(id);
-        var isCurrentlyOpen = (targetBox.style.display === "block");
-
-        var allBoxes = document.querySelectorAll('.secret-box');
-        allBoxes.forEach(function(box) {
-            box.style.display = "none";
-        });
-
-        if (!isCurrentlyOpen) {
-            targetBox.style.display = "block";
-        }
-    }
-
-    function closeSingleSecret(id) {
-        var targetBox = document.getElementById(id);
-        if (targetBox) {
-            targetBox.style.display = "none";
-        }
-    }
-
-    function schliesseHubBoxen() {
-        var hubBoxes = document.querySelectorAll('.messaging-hub .secret-box');
-        hubBoxes.forEach(function(box) {
-            box.style.display = "none";
-        });
-    }
-
-    const startDatum = new Date(2026, 6, 26, 11, 0, 0);
-    let countdownInterval = null;
-
-    function updateLoveCounter() {
-        const jetzt = new Date();
-        let diff = jetzt - startDatum;
-        const display = document.getElementById("love-counter-display");
-        if (!display) return;
-
-        if (diff < 0) {
-            diff = Math.abs(diff);
-            const tage = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const stunden = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minuten = Math.floor((diff / 1000 / 60) % 60);
-            const sekunden = Math.floor((diff / 1000) % 60);
-            display.innerHTML = `Noch ${tage} Tage, ${stunden} Std., ${minuten} Min. & ${sekunden} Sek. ✨`;
-        } else {
-            const tage = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const stunden = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const minuten = Math.floor((diff / 1000 / 60) % 60);
-            const sekunden = Math.floor((diff / 1000) % 60);
-            display.innerHTML = `${tage} Tage, ${stunden} Stunden,<br>${minuten} Minuten & ${sekunden} Sekunden 💕`;
-        }
-    }
-
-    function toggleLoveCounter() {
-        toggleSecret('secret-countdown');
-        const box = document.getElementById('secret-countdown');
-        if (box.style.display === "block") {
-            updateLoveCounter();
-            if (!countdownInterval) {
-                countdownInterval = setInterval(updateLoveCounter, 1000);
-            }
-        }
-    }
-
-    const starField = document.getElementById('star-field');
-    for (let i = 0; i < 60; i++) {
-        const star = document.createElement('div');
-        star.className = 'star';
-        star.style.top = Math.random() * 100 + '%';
-        star.style.left = Math.random() * 100 + '%';
-        const size = Math.random() * 3 + 1 + 'px';
-        star.style.width = size;
-        star.style.height = size;
-        star.style.setProperty('--duration', (Math.random() * 3 + 1.5) + 's');
-        starField.appendChild(star);
-    }
-
-    function toggleNightMode() {
-        var overlay = document.getElementById("night-overlay");
-        var body = document.body;
-        
-        if (overlay.style.display === "block") {
-            overlay.style.display = "none";
-            body.classList.remove("night-active");
-        } else {
-            overlay.style.display = "block";
-            body.classList.add("night-active");
-        }
-
-        stopVinylPlayback();
-        renderVinylTracklist();
-    }
-
-    const vinylAudio = new Audio();
-    vinylAudio.preload = "auto";
-
-    let vinylFadeInterval = null;
-    let activeTrackId = null;
-
-    const DAY_TRACKS = [
-        {
-            id: "halo",
-            file: "01_Depeche_Mode_Halo.mp3",
-            title: "Halo",
-            artist: "Depeche Mode"
-        },
-        {
-            id: "here_is_the_house",
-            file: "02_Depeche_Mode_Here_Is_the_House.mp3",
-            title: "Here Is the House",
-            artist: "Depeche Mode"
-        },
-        {
-            id: "dont_cry",
-            file: "03_Guns_N_Roses_Dont_Cry.mp3",
-            title: "Don't Cry",
-            artist: "Guns N' Roses"
-        },
-        {
-            id: "knockin",
-            file: "04_Guns_N_Roses_Knockin_on_Heavens_Door.mp3",
-            title: "Knockin' on Heaven's Door",
-            artist: "Guns N' Roses"
-        }
-    ];
-
-    const NIGHT_TRACKS = [
-        {
-            id: "blue_dress",
-            file: "05_Depeche_Mode_Blue_Dress.mp3",
-            title: "Blue Dress",
-            artist: "Depeche Mode"
-        },
-        {
-            id: "stripped",
-            file: "06_Depeche_Mode_Stripped.mp3",
-            title: "Stripped",
-            artist: "Depeche Mode"
-        },
-        {
-            id: "nighttrain",
-            file: "07_Guns_N_Roses_Nightrain.mp3",
-            title: "Nighttrain",
-            artist: "Guns N' Roses"
-        },
-        {
-            id: "rocket_queen",
-            file: "08_Guns_N_Roses_Rocket_Queen.mp3",
-            title: "Rocket Queen",
-            artist: "Guns N' Roses"
-        }
-    ];
-
-    vinylAudio.addEventListener("ended", function() {
-        stopVinylPlayback();
+function toggleSecret(id) {
+    var targetBox = document.getElementById(id);
+    var isCurrentlyOpen = (targetBox.style.display === "block");
+    var allBoxes = document.querySelectorAll('.secret-box');
+    
+    allBoxes.forEach(function(box) {
+        box.style.display = "none";
     });
 
-    function isNightModeActive() {
-        return document.body.classList.contains("night-active");
+    if (!isCurrentlyOpen) {
+        targetBox.style.display = "block";
     }
+}
 
-    function getCurrentTracks() {
-        return isNightModeActive() ? NIGHT_TRACKS : DAY_TRACKS;
+function closeSingleSecret(id) {
+    var targetBox = document.getElementById(id);
+    if (targetBox) {
+        targetBox.style.display = "none";
     }
+}
 
-    function openVinylModal() {
-        const modal = document.getElementById("vinyl-modal");
-        if (!modal) return;
-        renderVinylTracklist();
-        modal.classList.add("open");
+function schliesseHubBoxen() {
+    var hubBoxes = document.querySelectorAll('.messaging-hub .secret-box');
+    hubBoxes.forEach(function(box) {
+        box.style.display = "none";
+    });
+}
+
+const startDatum = new Date(2026, 6, 26, 11, 0, 0);
+let countdownInterval = null;
+
+function updateLoveCounter() {
+    const jetzt = new Date();
+    let diff = jetzt - startDatum;
+    const display = document.getElementById("love-counter-display");
+    if (!display) return;
+
+    if (diff < 0) {
+        diff = Math.abs(diff);
+        const tage = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const stunden = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minuten = Math.floor((diff / 1000 / 60) % 60);
+        const sekunden = Math.floor((diff / 1000) % 60);
+        display.innerHTML = `Noch ${tage} Tage, ${stunden} Std., ${minuten} Min. & ${sekunden} Sek. ✨`;
+    } else {
+        const tage = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const stunden = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minuten = Math.floor((diff / 1000 / 60) % 60);
+        const sekunden = Math.floor((diff / 1000) % 60);
+        display.innerHTML = `${tage} Tage, ${stunden} Stunden,<br>${minuten} Minuten & ${sekunden} Sekunden 💕`;
     }
+}
 
-    function closeVinylModal() {
-        const modal = document.getElementById("vinyl-modal");
-        if (modal) modal.classList.remove("open");
-        stopVinylPlayback();
-    }
-
-    function handleVinylBackdropClick(e) {
-        if (e.target && e.target.id === "vinyl-modal") {
-            closeVinylModal();
+function toggleLoveCounter() {
+    toggleSecret('secret-countdown');
+    const box = document.getElementById('secret-countdown');
+    if (box.style.display === "block") {
+        updateLoveCounter();
+        if (!countdownInterval) {
+            countdownInterval = setInterval(updateLoveCounter, 1000);
         }
     }
+}
 
-    function renderVinylTracklist() {
-        const listEl = document.getElementById("vinyl-tracklist");
-        const subEl = document.getElementById("vinyl-mode-subtitle");
-        const labelEl = document.getElementById("vinyl-label-edition");
-        if (!listEl) return;
+const starField = document.getElementById('star-field');
+for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    const size = Math.random() * 3 + 1 + 'px';
+    star.style.width = size;
+    star.style.height = size;
+    star.style.setProperty('--duration', (Math.random() * 3 + 1.5) + 's');
+    starField.appendChild(star);
+}
 
-        const night = isNightModeActive();
-        if (subEl) {
-            subEl.innerText = night
-                ? "🌙 Nacht-Pressung · Midnight Edition"
-                : "☀️ Tages-Pressung · Original Vinyl";
-        }
-        if (labelEl) {
-            labelEl.innerText = night ? "NIGHT" : "33 RPM";
-        }
+function toggleNightMode() {
+    var overlay = document.getElementById("night-overlay");
+    var body = document.body;
+    
+    if (overlay.style.display === "block") {
+        overlay.style.display = "none";
+        body.classList.remove("night-active");
+    } else {
+        overlay.style.display = "block";
+        body.classList.add("night-active");
+    }
+    stopVinylPlayback();
+    renderVinylTracklist();
+}
 
-        const tracks = getCurrentTracks();
-        listEl.innerHTML = "";
+const vinylAudio = new Audio();
+vinylAudio.preload = "auto";
+let vinylFadeInterval = null;
+let activeTrackId = null;
 
-        tracks.forEach(function(track) {
-            const btn = document.createElement("button");
-            btn.className = "vinyl-track-btn" + (activeTrackId === track.id ? " active" : "");
-            btn.onclick = function() { playVinylTrack(track); };
-            btn.innerHTML = `<span>${activeTrackId === track.id ? "🔊" : "▶"} ${track.title}</span><span class="track-artist">${track.artist}</span>`;
-            listEl.appendChild(btn);
-        });
+const DAY_TRACKS = [
+    {
+        id: "halo",
+        file: "01_Depeche_Mode_Halo.mp3",
+        title: "Halo",
+        artist: "Depeche Mode"
+    },
+    {
+        id: "here_is_the_house",
+        file: "02_Depeche_Mode_Here_Is_the_House.mp3",
+        title: "Here Is the House",
+        artist: "Depeche Mode"
+    },
+    {
+        id: "dont_cry",
+        file: "03_Guns_N_Roses_Dont_Cry.mp3",
+        title: "Don't Cry",
+        artist: "Guns N' Roses"
+    },
+    {
+        id: "knockin",
+        file: "04_Guns_N_Roses_Knockin_on_Heavens_Door.mp3",
+        title: "Knockin' on Heaven's Door",
+        artist: "Guns N' Roses"
+    }
+];
+
+const NIGHT_TRACKS = [
+    {
+        id: "blue_dress",
+        file: "05_Depeche_Mode_Blue_Dress.mp3",
+        title: "Blue Dress",
+        artist: "Depeche Mode"
+    },
+    {
+        id: "stripped",
+        file: "06_Depeche_Mode_Stripped.mp3",
+        title: "Stripped",
+        artist: "Depeche Mode"
+    },
+    {
+        id: "nighttrain",
+        file: "07_Guns_N_Roses_Nightrain.mp3",
+        title: "Nighttrain",
+        artist: "Guns N' Roses"
+    },
+    {
+        id: "rocket_queen",
+        file: "08_Guns_N_Roses_Rocket_Queen.mp3",
+        title: "Rocket Queen",
+        artist: "Guns N' Roses"
+    }
+];
+
+vinylAudio.addEventListener("ended", function() {
+    stopVinylPlayback();
+});
+
+function isNightModeActive() {
+    return document.body.classList.contains("night-active");
+}
+
+function getCurrentTracks() {
+    return isNightModeActive() ? NIGHT_TRACKS : DAY_TRACKS;
+}
+
+function openVinylModal() {
+    const modal = document.getElementById("vinyl-modal");
+    if (!modal) return;
+    renderVinylTracklist();
+    modal.classList.add("open");
+}
+
+function closeVinylModal() {
+    const modal = document.getElementById("vinyl-modal");
+    if (modal) modal.classList.remove("open");
+    stopVinylPlayback();
+}
+
+function handleVinylBackdropClick(e) {
+    if (e.target && e.target.id === "vinyl-modal") {
+        closeVinylModal();
+    }
+}
+
+function renderVinylTracklist() {
+    const listEl = document.getElementById("vinyl-tracklist");
+    const subEl = document.getElementById("vinyl-mode-subtitle");
+    const labelEl = document.getElementById("vinyl-label-edition");
+
+    if (!listEl) return;
+
+    const night = isNightModeActive();
+    if (subEl) {
+        subEl.innerText = night 
+            ? "🌙 Nacht-Pressung · Midnight Edition"
+            : "☀️ Tages-Pressung · Original Vinyl";
+    }
+    if (labelEl) {
+        labelEl.innerText = night ? "NIGHT" : "33 RPM";
     }
 
-    function fadeInAudio(audioEl) {
-        clearInterval(vinylFadeInterval);
-        audioEl.volume = 0.05;
-        vinylFadeInterval = setInterval(function() {
-            if (audioEl.volume < 0.95) {
-                audioEl.volume = Math.min(1, audioEl.volume + 0.1);
-            } else {
-                audioEl.volume = 1;
-                clearInterval(vinylFadeInterval);
-            }
-        }, 50);
-    }
+    const tracks = getCurrentTracks();
+    listEl.innerHTML = "";
 
-    function playVinylTrack(track) {
-        stopVinylPlayback(false);
-        activeTrackId = track.id;
+    tracks.forEach(function(track) {
+        const btn = document.createElement("button");
+        btn.className = "vinyl-track-btn" + (activeTrackId === track.id ? " active" : "");
+        btn.onclick = function() { playVinylTrack(track); };
+        btn.innerHTML = `<span>${activeTrackId === track.id ? "🔊" : "▶"} ${track.title}</span><span class="track-artist">${track.artist}</span>`;
+        listEl.appendChild(btn);
+    });
+}
 
-        const disc = document.getElementById("big-vinyl-disc");
-        const arm = document.getElementById("vinyl-tonearm");
-        const mini = document.getElementById("mini-vinyl-btn");
-        const nowPlaying = document.getElementById("vinyl-now-playing");
-
-        if (disc) disc.classList.add("spinning");
-        if (arm) arm.classList.add("on-record");
-        if (mini) mini.classList.add("playing");
-        if (nowPlaying) nowPlaying.innerText = `♪ Läuft: ${track.artist} – "${track.title}"`;
-
-        renderVinylTracklist();
-
-        vinylAudio.src = track.file;
-        vinylAudio.currentTime = 0;
-
-        fadeInAudio(vinylAudio);
-        vinylAudio.play().catch(err => console.log("Audio-Wiedergabe Hinweis:", err));
-
-        const modusText = isNightModeActive() ? "im Nachtmodus 🌙" : "im Tagmodus ☀️";
-        sendeSecretTelegramNachricht(`💿🎶 VINYL AUFGELEGT: Joey hört gerade "${track.title}" von ${track.artist} (${modusText})!`);
-    }
-
-    function stopVinylPlayback(updateUi = true) {
-        clearInterval(vinylFadeInterval);
-        vinylFadeInterval = null;
-        activeTrackId = null;
-
-        vinylAudio.pause();
-        vinylAudio.currentTime = 0;
-
-        const disc = document.getElementById("big-vinyl-disc");
-        const arm = document.getElementById("vinyl-tonearm");
-        const mini = document.getElementById("mini-vinyl-btn");
-        const nowPlaying = document.getElementById("vinyl-now-playing");
-
-        if (disc) disc.classList.remove("spinning");
-        if (arm) arm.classList.remove("on-record");
-        if (mini) mini.classList.remove("playing");
-        if (updateUi) {
-            if (nowPlaying) nowPlaying.innerText = "Wähle einen Song für die Nadel...";
-            renderVinylTracklist();
-        }
-    }
-
-    let starHintTimer = null;
-
-    function showPortalStarShortHint(starEl) {
-        const existingHint = document.querySelector(".star-hint-toast");
-        if (existingHint) existingHint.remove();
-        clearTimeout(starHintTimer);
-
-        const rect = starEl.getBoundingClientRect();
-        const hint = document.createElement("div");
-        hint.className = "star-hint-toast";
-        hint.innerText = "✦ Halte mich einen Moment länger fest…";
-
-        hint.style.top = Math.max(16, rect.top - 12) + "px";
-        if (rect.left > window.innerWidth / 2) {
-            hint.style.right = Math.max(14, window.innerWidth - rect.left + 14) + "px";
+function fadeInAudio(audioEl) {
+    clearInterval(vinylFadeInterval);
+    audioEl.volume = 0.05;
+    vinylFadeInterval = setInterval(function() {
+        if (audioEl.volume < 0.95) {
+            audioEl.volume = Math.min(1, audioEl.volume + 0.1);
         } else {
-            hint.style.left = Math.max(14, rect.right + 14) + "px";
+            audioEl.volume = 1;
+            clearInterval(vinylFadeInterval);
         }
+    }, 50);
+}
 
-        document.body.appendChild(hint);
+function playVinylTrack(track) {
+    stopVinylPlayback(false);
 
-        starHintTimer = setTimeout(function() {
-            hint.remove();
-        }, 2600);
+    activeTrackId = track.id;
+    const disc = document.getElementById("big-vinyl-disc");
+    const arm = document.getElementById("vinyl-tonearm");
+    const mini = document.getElementById("mini-vinyl-btn");
+    const nowPlaying = document.getElementById("vinyl-now-playing");
+
+    if (disc) disc.classList.add("spinning");
+    if (arm) arm.classList.add("on-record");
+    if (mini) mini.classList.add("playing");
+    if (nowPlaying) nowPlaying.innerText = `♪ Läuft: ${track.artist} – "${track.title}"`;
+
+    renderVinylTracklist();
+
+    vinylAudio.src = track.file;
+    vinylAudio.currentTime = 0;
+    fadeInAudio(vinylAudio);
+    vinylAudio.play().catch(err => console.log("Audio-Wiedergabe Hinweis:", err));
+
+    const modusText = isNightModeActive() ? "im Nachtmodus 🌙" : "im Tagmodus ☀️";
+    sendeSecretTelegramNachricht(`💿🎶 VINYL AUFGELEGT: Joey hört gerade "${track.title}" von ${track.artist} (${modusText})!`);
+}
+
+function stopVinylPlayback(updateUi = true) {
+    clearInterval(vinylFadeInterval);
+    vinylFadeInterval = null;
+    activeTrackId = null;
+
+    vinylAudio.pause();
+    vinylAudio.currentTime = 0;
+
+    const disc = document.getElementById("big-vinyl-disc");
+    const arm = document.getElementById("vinyl-tonearm");
+    const mini = document.getElementById("mini-vinyl-btn");
+    const nowPlaying = document.getElementById("vinyl-now-playing");
+
+    if (disc) disc.classList.remove("spinning");
+    if (arm) arm.classList.remove("on-record");
+    if (mini) mini.classList.remove("playing");
+
+    if (updateUi) {
+        if (nowPlaying) nowPlaying.innerText = "Wähle einen Song für die Nadel...";
+        renderVinylTracklist();
+    }
+}
+
+let starHintTimer = null;
+
+function showPortalStarShortHint(starEl) {
+    const existingHint = document.querySelector(".star-hint-toast");
+    if (existingHint) existingHint.remove();
+
+    clearTimeout(starHintTimer);
+
+    const rect = starEl.getBoundingClientRect();
+    const hint = document.createElement("div");
+    hint.className = "star-hint-toast";
+    hint.innerText = "✦ Halte mich einen Moment länger fest…";
+
+    hint.style.top = Math.max(16, rect.top - 12) + "px";
+
+    if (rect.left > window.innerWidth / 2) {
+        hint.style.right = Math.max(14, window.innerWidth - rect.left + 14) + "px";
+    } else {
+        hint.style.left = Math.max(14, rect.right + 14) + "px";
     }
 
-    function setupLongPressNavigation(elementId, targetUrl, secretMessage) {
-        const el = document.getElementById(elementId);
-        if (!el) return;
-        let pressTimer = null;
-        let isPressing = false;
-        let longPressTriggered = false;
+    document.body.appendChild(hint);
 
-        function startPress(e) {
-            if (e.type === "touchstart") e.preventDefault();
-            clearTimeout(pressTimer);
-            isPressing = true;
-            longPressTriggered = false;
+    starHintTimer = setTimeout(function() {
+        hint.remove();
+    }, 2600);
+}
 
-            pressTimer = setTimeout(function() {
-                longPressTriggered = true;
-                isPressing = false;
-                const fallbackTimeout = new Promise(resolve => setTimeout(resolve, 350));
-                Promise.race([
-                    sendeSecretTelegramNachricht(secretMessage),
-                    fallbackTimeout
-                ]).finally(function() {
-                    window.location.href = targetUrl;
-                });
-            }, 700);
-        }
+function setupLongPressNavigation(elementId, targetUrl, secretMessage) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
 
-        function endPress() {
-            clearTimeout(pressTimer);
-            if (isPressing && !longPressTriggered) {
-                showPortalStarShortHint(el);
-            }
-            isPressing = false;
-        }
+    let pressTimer = null;
+    let isPressing = false;
+    let longPressTriggered = false;
 
-        function cancelPress() {
-            clearTimeout(pressTimer);
-            isPressing = false;
-        }
-
-        el.addEventListener("mousedown", startPress);
-        el.addEventListener("mouseup", endPress);
-        el.addEventListener("mouseleave", cancelPress);
-        el.addEventListener("touchstart", startPress, { passive: false });
-        el.addEventListener("touchend", endPress);
-        el.addEventListener("touchcancel", cancelPress);
-    }
-
-    setupLongPressNavigation(
-        "heaven-portal-star",
-        "heaven.html",
-        "✨👼 SECRET ENTDECKT: Joey hat den linken Portal-Stern gefunden und betritt gerade heaven.html!"
-    );
-    setupLongPressNavigation(
-        "darkness-portal-star",
-        "darkness.html",
-        "🖤🦇 SECRET ENTDECKT: Joey hat den rechten Portal-Stern gefunden und betritt gerade darkness.html!"
-    );
-
-    const moonEl = document.getElementById("interactive-moon");
-    let moonPressTimer = null;
-    let moonIsPressing = false;
-    let moonLongPressTriggered = false;
-    let moonWhisperTimer = null;
-    let starBeaconTimer = null;
-
-    function triggerMoonWhisper() {
-        const existingToast = document.querySelector(".bloodmoon-toast");
-        if (existingToast) existingToast.remove();
-        const existingWhisper = document.querySelector(".moon-whisper-toast");
-        if (existingWhisper) existingWhisper.remove();
-        clearTimeout(moonWhisperTimer);
-        clearTimeout(starBeaconTimer);
-
-        const whisper = document.createElement("div");
-        whisper.className = "moon-whisper-toast";
-        whisper.innerHTML = "🌙 <em>Der Mond flüstert:</em><br>„Ich wache nicht allein über diese Nacht… suche meine zwei funkelnden Freunde am Himmel und halte einen von ihnen kurz fest… ✨“";
-        document.body.appendChild(whisper);
-
-        const heavenStar = document.getElementById("heaven-portal-star");
-        const darknessStar = document.getElementById("darkness-portal-star");
-        if (heavenStar) heavenStar.classList.add("beacon-flash");
-        if (darknessStar) darknessStar.classList.add("beacon-flash");
-
-        starBeaconTimer = setTimeout(function() {
-            if (heavenStar) heavenStar.classList.remove("beacon-flash");
-            if (darknessStar) darknessStar.classList.remove("beacon-flash");
-        }, 3200);
-
-        moonWhisperTimer = setTimeout(function() {
-            whisper.remove();
-        }, 5500);
-    }
-
-    function triggerMoonSecret() {
-        const zufall = Math.random();
-        if (zufall < 0.5) {
-            moonEl.classList.add("blood-moon");
-            triggerParticles(["🧛‍♂️", "🩸", "🦇", "🥀"]);
-            sendeSecretTelegramNachricht("🌕🩸 SECRET ENTDECKT: Joey hat lange auf den Mond gedrückt und den Blutmond (Vampir-Event) ausgelöst!");
-
-            const existingToast = document.querySelector(".bloodmoon-toast");
-            if (existingToast) existingToast.remove();
-            const existingWhisper = document.querySelector(".moon-whisper-toast");
-            if (existingWhisper) existingWhisper.remove();
-
-            const toast = document.createElement("div");
-            toast.className = "bloodmoon-toast";
-            toast.innerHTML = "<strong>🧛‍♂️ Blutmond erwacht...</strong><br>Vorsicht vor spitzen Vampirzähnen – heute Nacht beißt dein Vampir besonders gerne zu! 🩸🖤";
-            document.body.appendChild(toast);
-
-            setTimeout(() => {
-                moonEl.classList.remove("blood-moon");
-                toast.remove();
-            }, 6000);
-        } else {
-            sendeSecretTelegramNachricht("🌠✨ SECRET ENTDECKT: Joey hat lange auf den Mond gedrückt und eine Sternschnuppe ausgelöst!");
-
-            const star = document.createElement("div");
-            star.className = "shooting-star";
-            star.style.top = (Math.random() * 25 + 5) + "%";
-            document.body.appendChild(star);
-
-            setTimeout(() => {
-                star.remove();
-            }, 1500);
-        }
-    }
-
-    function startMoonPress(e) {
+    function startPress(e) {
         if (e.type === "touchstart") e.preventDefault();
-        clearTimeout(moonPressTimer);
-        moonIsPressing = true;
-        moonLongPressTriggered = false;
+        clearTimeout(pressTimer);
+        isPressing = true;
+        longPressTriggered = false;
 
-        moonPressTimer = setTimeout(function() {
-            moonLongPressTriggered = true;
-            moonIsPressing = false;
-            triggerMoonSecret();
+        pressTimer = setTimeout(function() {
+            longPressTriggered = true;
+            isPressing = false;
+
+            const fallbackTimeout = new Promise(resolve => setTimeout(resolve, 350));
+            Promise.race([
+                sendeSecretTelegramNachricht(secretMessage),
+                fallbackTimeout
+            ]).finally(function() {
+                window.location.href = targetUrl;
+            });
         }, 700);
     }
 
-    function endMoonPress() {
-        clearTimeout(moonPressTimer);
-        if (moonIsPressing && !moonLongPressTriggered) {
-            triggerMoonWhisper();
+    function endPress() {
+        clearTimeout(pressTimer);
+        if (isPressing && !longPressTriggered) {
+            showPortalStarShortHint(el);
         }
-        moonIsPressing = false;
+        isPressing = false;
     }
 
-    function cancelMoonPress() {
-        clearTimeout(moonPressTimer);
-        moonIsPressing = false;
+    function cancelPress() {
+        clearTimeout(pressTimer);
+        isPressing = false;
     }
 
-    if (moonEl) {
-        moonEl.addEventListener("mousedown", startMoonPress);
-        moonEl.addEventListener("mouseup", endMoonPress);
-        moonEl.addEventListener("mouseleave", cancelMoonPress);
-        moonEl.addEventListener("touchstart", startMoonPress, { passive: false });
-        moonEl.addEventListener("touchend", endMoonPress);
-        moonEl.addEventListener("touchcancel", cancelMoonPress);
-    }
+    el.addEventListener("mousedown", startPress);
+    el.addEventListener("mouseup", endPress);
+    el.addEventListener("mouseleave", cancelPress);
+    el.addEventListener("touchstart", startPress, { passive: false });
+    el.addEventListener("touchend", endPress);
+    el.addEventListener("touchcancel", cancelPress);
+}
 
-    let typedString = "";
-    const cheatCodes = {
-        "olli": ["🐦‍⬛", "🪶", "🐦‍⬛"],
-        "joey": ["🦇", "🌹", "💕", "👢", "🖤", "💗"],
-        "liebe": ["🖤", "💗", "💕", "❤️", "💖"],
-        "love": ["✨", "🌹", "💖", "⭐", "🌟"],
-        "alva": ["🐴", "🐎", "🧲", "✨"],
-        "marvin": ["⛏️", "💎", "🟩", "🧱", "⚔️"],
-        "familie": ["🦇", "🐦‍⬛", "🐴", "💎", "🖤", "✨"],
-        "wir": ["🦇", "🐦‍⬛", "🐴", "💎", "🖤", "✨"],
-        "kaffee": ["☕", "⚡", "🤎", "✨"]
-    };
+setupLongPressNavigation(
+    "heaven-portal-star",
+    "heaven.html",
+    "✨👼 SECRET ENTDECKT: Joey hat den linken Portal-Stern gefunden und betritt gerade heaven.html!"
+);
 
-    window.addEventListener("keydown", function(e) {
-        if (document.activeElement && document.activeElement.id === "spell-field") return;
+setupLongPressNavigation(
+    "darkness-portal-star",
+    "darkness.html",
+    "🖤🦇 SECRET ENTDECKT: Joey hat den rechten Portal-Stern gefunden und betritt gerade darkness.html!"
+);
 
-        typedString += e.key.toLowerCase();
-        if (typedString.length > 12) {
-            typedString = typedString.substring(typedString.length - 12);
-        }
+const moonEl = document.getElementById("interactive-moon");
+let moonPressTimer = null;
+let moonIsPressing = false;
+let moonLongPressTriggered = false;
+let moonWhisperTimer = null;
+let starBeaconTimer = null;
 
-        for (let code in cheatCodes) {
-            if (typedString.endsWith(code)) {
-                triggerParticles(cheatCodes[code]);
-                typedString = "";
-            }
-        }
-    });
+function triggerMoonWhisper() {
+    const existingToast = document.querySelector(".bloodmoon-toast");
+    if (existingToast) existingToast.remove();
 
-    function submitSpellInput() {
-        const inputField = document.getElementById("spell-field");
-        if (!inputField) return;
-        const val = inputField.value.trim().toLowerCase();
+    const existingWhisper = document.querySelector(".moon-whisper-toast");
+    if (existingWhisper) existingWhisper.remove();
+
+    clearTimeout(moonWhisperTimer);
+    clearTimeout(starBeaconTimer);
+
+    const whisper = document.createElement("div");
+    whisper.className = "moon-whisper-toast";
+    whisper.innerHTML = "🌙 <em>Der Mond flüstert:</em><br>„Ich wache nicht allein über diese Nacht… suche meine zwei funkelnden Freunde am Himmel und halte einen von ihnen kurz fest… ✨“";
+    document.body.appendChild(whisper);
+
+    const heavenStar = document.getElementById("heaven-portal-star");
+    const darknessStar = document.getElementById("darkness-portal-star");
+
+    if (heavenStar) heavenStar.classList.add("beacon-flash");
+    if (darknessStar) darknessStar.classList.add("beacon-flash");
+
+    starBeaconTimer = setTimeout(function() {
+        if (heavenStar) heavenStar.classList.remove("beacon-flash");
+        if (darknessStar) darknessStar.classList.remove("beacon-flash");
+    }, 3200);
+
+    moonWhisperTimer = setTimeout(function() {
+        whisper.remove();
+    }, 5500);
+}
+
+function triggerMoonSecret() {
+    const zufall = Math.random();
+
+    if (zufall < 0.5) {
+        moonEl.classList.add("blood-moon");
+        triggerParticles(["🧛‍♂️", "🩸", "🦇", "🥀"]);
+        sendeSecretTelegramNachricht("🌕🩸 SECRET ENTDECKT: Joey hat lange auf den Mond gedrückt und den Blutmond (Vampir-Event) ausgelöst!");
+
+        const existingToast = document.querySelector(".bloodmoon-toast");
+        if (existingToast) existingToast.remove();
         
-        if (cheatCodes[val]) {
-            triggerParticles(cheatCodes[val]);
-            inputField.value = "";
+        const existingWhisper = document.querySelector(".moon-whisper-toast");
+        if (existingWhisper) existingWhisper.remove();
+
+        const toast = document.createElement("div");
+        toast.className = "bloodmoon-toast";
+        toast.innerHTML = "<strong>🧛‍♂️ Blutmond erwacht...</strong><br>Vorsicht vor spitzen Vampirzähnen – heute Nacht beißt dein Vampir besonders gerne zu! 🩸🖤";
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            moonEl.classList.remove("blood-moon");
+            toast.remove();
+        }, 6000);
+    } else {
+        sendeSecretTelegramNachricht("🌠✨ SECRET ENTDECKT: Joey hat lange auf den Mond gedrückt und eine Sternschnuppe ausgelöst!");
+
+        const star = document.createElement("div");
+        star.className = "shooting-star";
+        star.style.top = (Math.random() * 25 + 5) + "%";
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+            star.remove();
+        }, 1500);
+    }
+}
+
+function startMoonPress(e) {
+    if (e.type === "touchstart") e.preventDefault();
+    clearTimeout(moonPressTimer);
+    moonIsPressing = true;
+    moonLongPressTriggered = false;
+
+    moonPressTimer = setTimeout(function() {
+        moonLongPressTriggered = true;
+        moonIsPressing = false;
+        triggerMoonSecret();
+    }, 700);
+}
+
+function endMoonPress() {
+    clearTimeout(moonPressTimer);
+    if (moonIsPressing && !moonLongPressTriggered) {
+        triggerMoonWhisper();
+    }
+    moonIsPressing = false;
+}
+
+function cancelMoonPress() {
+    clearTimeout(moonPressTimer);
+    moonIsPressing = false;
+}
+
+if (moonEl) {
+    moonEl.addEventListener("mousedown", startMoonPress);
+    moonEl.addEventListener("mouseup", endMoonPress);
+    moonEl.addEventListener("mouseleave", cancelMoonPress);
+    moonEl.addEventListener("touchstart", startMoonPress, { passive: false });
+    moonEl.addEventListener("touchend", endMoonPress);
+    moonEl.addEventListener("touchcancel", cancelMoonPress);
+}
+
+let typedString = "";
+const cheatCodes = {
+    "olli": ["🐦‍⬛", "🪶", "🐦‍⬛"],
+    "joey": ["🦇", "🌹", "💕", "👢", "🖤", "💗"],
+    "liebe": ["🖤", "💗", "💕", "❤️", "💖"],
+    "love": ["✨", "🌹", "💖", "⭐", "🌟"],
+    "alva": ["🐴", "🐎", "🧲", "✨"],
+    "marvin": ["⛏️", "💎", "🟩", "🧱", "⚔️"],
+    "familie": ["🦇", "🐦‍⬛", "🐴", "💎", "🖤", "✨"],
+    "wir": ["🦇", "🐦‍⬛", "🐴", "💎", "🖤", "✨"],
+    "kaffee": ["☕", "⚡", "🤎", "✨"]
+};
+
+window.addEventListener("keydown", function(e) {
+    if (document.activeElement && document.activeElement.id === "spell-field") return;
+
+    typedString += e.key.toLowerCase();
+    if (typedString.length > 12) {
+        typedString = typedString.substring(typedString.length - 12);
+    }
+
+    for (let code in cheatCodes) {
+        if (typedString.endsWith(code)) {
+            triggerParticles(cheatCodes[code]);
+            typedString = "";
         }
     }
+});
 
-    function checkSpellInput(event) {
-        if (event.key === "Enter") {
-            submitSpellInput();
-        }
+function submitSpellInput() {
+    const inputField = document.getElementById("spell-field");
+    if (!inputField) return;
+
+    const val = inputField.value.trim().toLowerCase();
+    if (cheatCodes[val]) {
+        triggerParticles(cheatCodes[val]);
+        inputField.value = "";
     }
+}
 
-    function triggerParticles(symbolArray) {
-        for (let i = 0; i < 25; i++) {
-            setTimeout(function() {
-                const particle = document.createElement("div");
-                particle.className = "particle";
-                particle.innerText = symbolArray[Math.floor(Math.random() * symbolArray.length)];
-                particle.style.left = Math.random() * 90 + 5 + "vw";
-                particle.style.animationDuration = (Math.random() * 2 + 2) + "s";
-                document.body.appendChild(particle);
-
-                setTimeout(() => particle.remove(), 4000);
-            }, i * 100);
-        }
+function checkSpellInput(event) {
+    if (event.key === "Enter") {
+        submitSpellInput();
     }
+}
 
-    const sprueche = [
-        "🧹 Stress-Exorzismus gestartet...\nLade alle nervigen Gedanken (& Menschen) hoch... [100% GELÖSCHT]\n\nErgebnis: Du darfst jetzt offiziell die Welt ausblenden und die Decke über den Kopf ziehen! ✨",
-        "Du musst heute nicht perfekt sein, mein Elfchen. Du bist fantastisch, genau so wie du bist.",
-        "Egal, wie stürmisch es da draußen wird: Dein Souveräner Fels steht felsenfest und hält dir den Rücken frei.",
-        "Erstmal Kaffee. Die Welt kann warten. ☕❣️",
-        "Atme tief durch. Lass die Schultern sinken. Ich liebe dich – genau jetzt in diesem Moment.",
-        "Tippfehler und müde Gedanken sind auf dieser Seite ausdrücklich erwünscht! 🥰",
-        "Kaffee aufbrühen, tief durchatmen, Welt ausschalten. Erstmal ganz in Ruhe ankommen, mein Elfchen. ☕✨",
-        "Dieser Kaffee wurde mit 100 % Liebe und 0 % Erwartungsdruck gebraut. ❣️",
-        "Egal wie matschig der Kopf am Morgen ist – du bist und bleibst mein absoluter Lieblingsmensch.",
-        "Schluck für Schluck weniger Alltagsstress, Schluck für Schluck mehr Geborgenheit. ☕🌿",
-        "Erst der Kaffee, dann die Welt. Und dazwischen passe ich auf dich auf. 🥰",
-        "Du musst heute keine Berge versetzen. Es reicht völlig, wenn du einfach du bist.",
-        "Tippfehler, Wirrwarr im Kopf und müde Sonntage sind in meiner Nähe zu 100 % erlaubt und zutiefst geliebt.",
-        "Atme einmal tief aus. Lass die Schultern sinken. Du musst bei mir niemals perfekt sein. 🌸",
-        "Wenn die Welt da draußen zu laut wird: Dein Safe Space steht felsenfest.",
-        "Vergiss heute nicht: Deine Sensibilität ist keine Schwäche, sondern deine größte Magie. ✨",
-        "Dein Olli steht. Äh, nicht wie DU jetzt wieder denkst: Egal wie stürmisch das Leben wird – ich halte dir den Rücken frei.",
-        "Ich liebe dich nicht nur in deinen strahlenden Momenten, sondern ganz besonders in deinen müden und leisen. ❣️",
-        "Ein kleiner Reminder für zwischendurch: Mein Herz gehört vollkommen dir. J & O 4ever. 💕",
-        "Du bist meine Seelenheimat. Egal wo du gerade bist – im Herzen halte ich dich an der Hand.",
-        "Du bist das Schönste, was meinem Tag passieren kann. Jeden einzelnen Tag aufs Neue.",
-        "Lust auf Kieferbruch? 😏 Nein? Dann wenigstens von hinten durch die Brust ins Auge? Oh man...😉",
-        "Achtung: Das Drücken dieses Buttons schickt dir eine extra dicke Umarmung aus dem Westerwald! 🤗",
-        "Müde Gedanken? Einfach kurz unter die Decke mummeln und Disney+ anmachen. Offizieller Gleitzeit-Baby-Befehl! 🍳",
-        "Wenn du das hier liest: Bitte einmal lächeln. Danke! (Sieht wie immer fantastisch aus!) 😊",
-        "Code gescannt, Liebe empfangen, Tag gerettet. 💻❣️",
-        "Du fehlst mir. Aber die Vorfreude auf unser nächstes Wiedersehen ist noch viel größer. 😘",
-        "Guten Morgen, mein Schatz. Schritt für Schritt. Du musst heute nicht alles auf einmal lösen.",
-        "Erst der Kaffee, dann die Welt. Und heute Abend wartet wieder Ruhe auf dich.",
-        "Mit jedem Schluck Kaffee verschwindet ein Stückchen Morgenmüdigkeit. Ich glaub an dich!",
-        "Es ist vollkommen in Ordnung, heute nur das Nötigste zu tun. Dein Akku hat Vorrang. 🌿",
-        "Erinnerung für den Tag: Perfektion ist langweilig. Echte, unperfekte Art ist mein absolutes Highlight.",
-        "Nimm dir heute Pausen – ganz ohne schlechtes Gewissen. Du hast sie dir mehr als verdient.",
-        "Wenn der Kopf voller Gedanken ist: Einmal kurz Augen schließen, tief durchatmen und an meine Umarmung denken.",
-        "Egal wie viele Stürme draußen toben – bei mir bist du immer im sicheren Hafen.",
-        "Deine Hand in meiner – das ist und bleibt mein absoluter Lieblingsplatz auf dieser Welt. 🤝❣️",
-        "Ich bin so stolz auf dich. Auf deine Stärke, deine riesige Empathie und dein wunderschönes Herz.",
-        "Kleiner Fakt am Morgen: Du bist klug, wunderschön und zutiefst geliebt. Punkt.",
-        "Egal wie viele Kilometer heute zwischen uns liegen: Im Herzen sitze ich direkt neben dir.",
-        "Du bist mein Zuhause. Wo immer du bist, ist mein Herz auch.",
-        "Fehler 404: Stress nicht gefunden. (Falls doch vorhanden: Bitte direkt an deinen Olli umleiten! Geteiltes Leid ist..) 💻",
-        "Systemmeldung: Akku schwach? Bitte rechtzeitig extra Kuschel-Zeit anfordern! 🔌❣️",
-        "Knopf gedrückt? Sehr gut! Ein virtueller Stirnkuss wurde hiermit erfolgreich zugestellt! 💋",
-        "Nach aktuellem Forschungsstand bist du zu 100 % das Bezauberndste auf diesem Planeten. 🧪✨",
-        "Du + Ich = Ein verdammt starkes Team. Vergiss das heute nicht. 🥰",
-        "Sollte der Tag anstrengend werden: Denk dran, wie wir bald wieder zusammen lachen, Serienkuscheln und zocken!",
-        "Du bist mein persönlicher 'Slow'-Track: Sinnlich, unendlich tief und am liebsten auf Dauerschleife. 🖤",
-        "Wie eine liebevoll gepflegte Vinyl auf dem Plattenspieler: Mit jedem leisen Knistern liebe ich deine Ecken und Kanten noch ein Stückchen mehr.",
-        "Die Welt da draußen braucht 'Enjoy the Silence' – aber deine Stimme in meinem Ohr ist die schönste Musik, die es gibt.",
-        "101 Gründe, warum du fantastisch bist. Und Grund Nummer 1 bist du einfach ganz allein, mein Elfchen. 🌹",
-        "Wenn mein Herz eine Depeche-Mode-Platte wäre, würde die Nadel für immer an der schönsten Stelle bei dir hängen bleiben.",
-        "You are my Precious. Ganz ohne Schatten – sondern für alle Tage, die noch kommen. 🖤✨",
-        "Kein warmer Analogsynthesizer der 80er kommt an das Gefühl heran, wenn ich deine Hand halte.",
-        "Gemäß §4 des Retro-Kodex: Wer behauptet, der C64 sei überbewertet, hat dich noch nie lächeln sehen! 🕹️",
-        "Egal wie viele Tetris-Blöcke das Leben heute auf dich herabregnen lässt: Bei uns fügt sich am Ende alles perfekt zusammen.",
-        "Unser Beziehungs-Status: Läuft flüssiger als Amiga 500 Grafik und hat mehr Magie als jede alte Gameboy-Kassette. 👾",
-        "Du bist mein absoluter Highscore. Und das Beste daran: In echten Herzens-Beziehungen gibt es kein 'Game Over'. ❣️",
-        "Ich würde sogar die komplizierteste DOS-Box für dich konfigurieren – nur um deine Augen leuchten zu sehen!",
-        "Im Zocken wie im Leben sind wir das perfekte Co-Op-Team. Player 1 + Player 2 = Unschlagbar. 🎮",
-        "Wenn der Alltag ein 8-Bit-Game ist, bist du der geheime Zaubertrank, der meine Batterien sofort wieder auf 100 % auflädt.",
-        "99 little bugs in the code... aber in meinem System für dich gibt es absolut null Fehler. 💻",
-        "Du bist das einzige Update, das mein Herz jemals gebraucht hat. Installation: 100 % abgeschlossen. ❣️",
-        "Fehler 404: Stress nicht gefunden. Dein Fels ist dauerhaft für dich online.",
-        "Systemmeldung: Tasse geleert? Bitte sofort frischen Kaffee aufbrühen und extra Kuschel-Zeit anfordern! 🔌",
-        "Du brauchst bei mir kein Administrator-Passwort – mein Herz hat für dich sowieso uneingeschränkte Root-Rechte.",
-        "Ping zu deinem Herzen: 1 ms. Verbindung: Felsenfest, stabil und abhörsicher verschlüsselt. 🔐",
-        "Kaffee-Level: Über 9000! Erst mal entspannt die Welt neu laden. ☕✨",
-        "Code gescannt. Tasse gefüllt. Herz erwärmt. Bereit für einen richtig schönen Tag, mein Elfchen!",
-        "Auch wenn die Welt draußen in Hektik läuft: Wir genießen unseren Morgen schön in entschleunigter 8-Bit-Ruhe.",
-        "Du musst heute keine Redstone-Schaltung bauen – einfach deinen Kaffee genießen und wissen, dass ich dich liebe.",
-        "Egal was heute passiert: am Ende liegst du unter der Kuscheldecke im Wohnzimmer 😊!",
-        "Seit tausenden Jahren: nach den Blattläusen kommen die Marienkäfer!! T4k3 C4r3, \nDein 🖤lli",
-        "Erinnere dich in den schlimmsten Momenten an das Auge des Sturms: Du in meinen Armen, die restliche Welt verblasst...🖤"
-    ];
-
-    let letzterIndex = -1;
-
-    function zeigeMutmacher() {
-        const box = document.getElementById("mutmacher-box");
-        let neuerIndex;
-        do {
-            neuerIndex = Math.floor(Math.random() * sprueche.length);
-        } while (neuerIndex === letzterIndex && sprueche.length > 1);
-        
-        letzterIndex = neuerIndex;
-        box.innerText = sprueche[neuerIndex];
-        box.style.display = "block";
+function triggerParticles(symbolArray) {
+    for (let i = 0; i < 25; i++) {
+        setTimeout(function() {
+            const particle = document.createElement("div");
+            particle.className = "particle";
+            particle.innerText = symbolArray[Math.floor(Math.random() * symbolArray.length)];
+            particle.style.left = Math.random() * 90 + 5 + "vw";
+            particle.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 4000);
+        }, i * 100);
     }
+}
 
-    function schliesseMutmacher() {
-        const box = document.getElementById("mutmacher-box");
-        box.style.display = "none";
-    }
+const sprueche = [
+    "🧹 Stress-Exorzismus gestartet...\nLade alle nervigen Gedanken (& Menschen) hoch... [100% GELÖSCHT]\n\nErgebnis: Du darfst jetzt offiziell die Welt ausblenden und die Decke über den Kopf ziehen! ✨",
+    "Du musst heute nicht perfekt sein, mein Elfchen. Du bist fantastisch, genau so wie du bist.",
+    "Egal, wie stürmisch es da draußen wird: Dein Souveräner Fels steht felsenfest und hält dir den Rücken frei.",
+    "Erstmal Kaffee. Die Welt kann warten. ☕❣️",
+    "Atme tief durch. Lass die Schultern sinken. Ich liebe dich – genau jetzt in diesem Moment.",
+    "Tippfehler und müde Gedanken sind auf dieser Seite ausdrücklich erwünscht! 🥰",
+    "Kaffee aufbrühen, tief durchatmen, Welt ausschalten. Erstmal ganz in Ruhe ankommen, mein Elfchen. ☕✨",
+    "Dieser Kaffee wurde mit 100 % Liebe und 0 % Erwartungsdruck gebraut. ❣️",
+    "Egal wie matschig der Kopf am Morgen ist – du bist und bleibst mein absoluter Lieblingsmensch.",
+    "Schluck für Schluck weniger Alltagsstress, Schluck für Schluck mehr Geborgenheit. ☕🌿",
+    "Erst der Kaffee, dann die Welt. Und dazwischen passe ich auf dich auf. 🥰",
+    "Du musst heute keine Berge versetzen. Es reicht völlig, wenn du einfach du bist.",
+    "Tippfehler, Wirrwarr im Kopf und müde Sonntage sind in meiner Nähe zu 100 % erlaubt und zutiefst geliebt.",
+    "Atme einmal tief aus. Lass die Schultern sinken. Du musst bei mir niemals perfekt sein. 🌸",
+    "Wenn die Welt da draußen zu laut wird: Dein Safe Space steht felsenfest.",
+    "Vergiss heute nicht: Deine Sensibilität ist keine Schwäche, sondern deine größte Magie. ✨",
+    "Dein Olli steht. Äh, nicht wie DU jetzt wieder denkst: Egal wie stürmisch das Leben wird – ich halte dir den Rücken frei.",
+    "Ich liebe dich nicht nur in deinen strahlenden Momenten, sondern ganz besonders in deinen müden und leisen. ❣️",
+    "Ein kleiner Reminder für zwischendurch: Mein Herz gehört vollkommen dir. J & O 4ever. 💕",
+    "Du bist meine Seelenheimat. Egal wo du gerade bist – im Herzen halte ich dich an der Hand.",
+    "Du bist das Schönste, was meinem Tag passieren kann. Jeden einzelnen Tag aufs Neue.",
+    "Lust auf Kieferbruch? 😏 Nein? Dann wenigstens von hinten durch die Brust ins Auge? Oh man...😉",
+    "Achtung: Das Drücken dieses Buttons schickt dir eine extra dicke Umarmung aus dem Westerwald! 🤗",
+    "Müde Gedanken? Einfach kurz unter die Decke mummeln und Disney+ anmachen. Offizieller Gleitzeit-Baby-Befehl! 🍳",
+    "Wenn du das hier liest: Bitte einmal lächeln. Danke! (Sieht wie immer fantastisch aus!) 😊",
+    "Code gescannt, Liebe empfangen, Tag gerettet. 💻❣️",
+    "Du fehlst mir. Aber die Vorfreude auf unser nächstes Wiedersehen ist noch viel größer. 😘",
+    "Guten Morgen, mein Schatz. Schritt für Schritt. Du musst heute nicht alles auf einmal lösen.",
+    "Erst der Kaffee, dann die Welt. Und heute Abend wartet wieder Ruhe auf dich.",
+    "Mit jedem Schluck Kaffee verschwindet ein Stückchen Morgenmüdigkeit. Ich glaub an dich!",
+    "Es ist vollkommen in Ordnung, heute nur das Nötigste zu tun. Dein Akku hat Vorrang. 🌿",
+    "Erinnerung für den Tag: Perfektion ist langweilig. Echte, unperfekte Art ist mein absolutes Highlight.",
+    "Nimm dir heute Pausen – ganz ohne schlechtes Gewissen. Du hast sie dir mehr als verdient.",
+    "Wenn der Kopf voller Gedanken ist: Einmal kurz Augen schließen, tief durchatmen und an meine Umarmung denken.",
+    "Egal wie viele Stürme draußen toben – bei mir bist du immer im sicheren Hafen.",
+    "Deine Hand in meiner – das ist und bleibt mein absoluter Lieblingsplatz auf dieser Welt. 🤝❣️",
+    "Ich bin so stolz auf dich. Auf deine Stärke, deine riesige Empathie und dein wunderschönes Herz.",
+    "Kleiner Fakt am Morgen: Du bist klug, wunderschön und zutiefst geliebt. Punkt.",
+    "Egal wie viele Kilometer heute zwischen uns liegen: Im Herzen sitze ich direkt neben dir.",
+    "Du bist mein Zuhause. Wo immer du bist, ist mein Herz auch.",
+    "Fehler 404: Stress nicht gefunden. (Falls doch vorhanden: Bitte direkt an deinen Olli umleiten! Geteiltes Leid ist..) 💻",
+    "Systemmeldung: Akku schwach? Bitte rechtzeitig extra Kuschel-Zeit anfordern! 🔌❣️",
+    "Knopf gedrückt? Sehr gut! Ein virtueller Stirnkuss wurde hiermit erfolgreich zugestellt! 💋",
+    "Nach aktuellem Forschungsstand bist du zu 100 % das Bezauberndste auf diesem Planeten. 🧪✨",
+    "Du + Ich = Ein verdammt starkes Team. Vergiss das heute nicht. 🥰",
+    "Sollte der Tag anstrengend werden: Denk dran, wie wir bald wieder zusammen lachen, Serienkuscheln und zocken!",
+    "Du bist mein persönlicher 'Slow'-Track: Sinnlich, unendlich tief und am liebsten auf Dauerschleife. 🖤",
+    "Wie eine liebevoll gepflegte Vinyl auf dem Plattenspieler: Mit jedem leisen Knistern liebe ich deine Ecken und Kanten noch ein Stückchen mehr.",
+    "Die Welt da draußen braucht 'Enjoy the Silence' – aber deine Stimme in meinem Ohr ist die schönste Musik, die es gibt.",
+    "101 Gründe, warum du fantastisch bist. Und Grund Nummer 1 bist du einfach ganz allein, mein Elfchen. 🌹",
+    "Wenn mein Herz eine Depeche-Mode-Platte wäre, würde die Nadel für immer an der schönsten Stelle bei dir hängen bleiben.",
+    "You are my Precious. Ganz ohne Schatten – sondern für alle Tage, die noch kommen. 🖤✨",
+    "Kein warmer Analogsynthesizer der 80er kommt an das Gefühl heran, wenn ich deine Hand halte.",
+    "Gemäß §4 des Retro-Kodex: Wer behauptet, der C64 sei überbewertet, hat dich noch nie lächeln sehen! 🕹️",
+    "Egal wie viele Tetris-Blöcke das Leben heute auf dich herabregnen lässt: Bei uns fügt sich am Ende alles perfekt zusammen.",
+    "Unser Beziehungs-Status: Läuft flüssiger als Amiga 500 Grafik und hat mehr Magie als jede alte Gameboy-Kassette. 👾",
+    "Du bist mein absoluter Highscore. Und das Beste daran: In echten Herzens-Beziehungen gibt es kein 'Game Over'. ❣️",
+    "Ich würde sogar die komplizierteste DOS-Box für dich konfigurieren – nur um deine Augen leuchten zu sehen!",
+    "Im Zocken wie im Leben sind wir das perfekte Co-Op-Team. Player 1 + Player 2 = Unschlagbar. 🎮",
+    "Wenn der Alltag ein 8-Bit-Game ist, bist du der geheime Zaubertrank, der meine Batterien sofort wieder auf 100 % auflädt.",
+    "99 little bugs in the code... aber in meinem System für dich gibt es absolut null Fehler. 💻",
+    "Du bist das einzige Update, das mein Herz jemals gebraucht hat. Installation: 100 % abgeschlossen. ❣️",
+    "Fehler 404: Stress nicht gefunden. Dein Fels ist dauerhaft für dich online.",
+    "Systemmeldung: Tasse geleert? Bitte sofort frischen Kaffee aufbrühen und extra Kuschel-Zeit anfordern! 🔌",
+    "Du brauchst bei mir kein Administrator-Passwort – mein Herz hat für dich sowieso uneingeschränkte Root-Rechte.",
+    "Ping zu deinem Herzen: 1 ms. Verbindung: Felsenfest, stabil und abhörsicher verschlüsselt. 🔐",
+    "Kaffee-Level: Über 9000! Erst mal entspannt die Welt neu laden. ☕✨",
+    "Code gescannt. Tasse gefüllt. Herz erwärmt. Bereit für einen richtig schönen Tag, mein Elfchen!",
+    "Auch wenn die Welt draußen in Hektik läuft: Wir genießen unseren Morgen schön in entschleunigter 8-Bit-Ruhe.",
+    "Du musst heute keine Redstone-Schaltung bauen – einfach deinen Kaffee genießen und wissen, dass ich dich liebe.",
+    "Egal was heute passiert: am Ende liegst du unter der Kuscheldecke im Wohnzimmer 😊!",
+    "Seit tausenden Jahren: nach den Blattläusen kommen die Marienkäfer!! T4k3 C4r3, \nDein 🖤lli",
+    "Erinnere dich in den schlimmsten Momenten an das Auge des Sturms: Du in meinen Armen, die restliche Welt verblasst...🖤"
+];
+
+let letzterIndex = -1;
+
+function zeigeMutmacher() {
+    const box = document.getElementById("mutmacher-box");
+    let neuerIndex;
+    do {
+        neuerIndex = Math.floor(Math.random() * sprueche.length);
+    } while (neuerIndex === letzterIndex && sprueche.length > 1);
+    
+    letzterIndex = neuerIndex;
+    box.innerText = sprueche[neuerIndex];
+    box.style.display = "block";
+}
+
+function schliesseMutmacher() {
+    const box = document.getElementById("mutmacher-box");
+    box.style.display = "none";
+}
 </script>
 </body>
 </html>
