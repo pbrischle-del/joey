@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olli & Joey – Advents-Zauber 🎄✨</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Georgia', serif;
+        background-color: #090a0f;
+        color: #ffb6c1;
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* ZURÜCK BUTTON */
+    .back-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 100;
+        background-color: rgba(26, 0, 13, 0.85);
+        color: #ffb6c1;
+        border: 1px solid #d87093;
+        padding: 8px 16px;
+        font-family: 'Georgia', serif;
+        font-size: 0.85rem;
+        border-radius: 20px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .back-btn:hover {
+        background-color: #d87093;
+        color: #1a000d;
+        box-shadow: 0 0 15px #ffb6c1;
+        transform: translateY(-2px);
+    }
+
+    /* HEADER AREA */
+    .header-container {
+        text-align: center;
+        margin-top: 55px;
+        margin-bottom: 25px;
+        padding: 0 20px;
+        z-index: 10;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin: 0 0 8px 0;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 0 0 12px #d87093, 0 0 25px #ffb6c1;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        font-style: italic;
+        color: #ffc0cb;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    /* 24 TÜRCHEN GRID */
+    .advent-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        max-width: 840px;
+        width: 90%;
+        margin-bottom: 60px;
+        z-index: 10;
+    }
+
+    .door {
+        position: relative;
+        background: linear-gradient(145deg, rgba(26, 0, 13, 0.9) 0%, rgba(12, 12, 18, 0.95) 100%);
+        border: 1.5px solid #d87093;
+        border-radius: 16px;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(216, 112, 147, 0.15);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        overflow: hidden;
+    }
+
+    .door:hover {
+        transform: translateY(-4px) scale(1.03);
+        border-color: #ffb6c1;
+        box-shadow: 0 10px 22px rgba(216, 112, 147, 0.4), 0 0 15px rgba(255, 182, 193, 0.3);
+    }
+
+    .door-number {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffb6c1;
+        text-shadow: 0 0 8px rgba(216, 112, 147, 0.6);
+        font-family: 'Georgia', serif;
+    }
+
+    .door-status {
+        font-size: 0.85rem;
+        margin-top: 4px;
+        opacity: 0.8;
+    }
+
+    /* GESPERRTES TÜRCHEN */
+    .door.locked {
+        border-color: rgba(216, 112, 147, 0.4);
+        opacity: 0.85;
+    }
+
+    .door.locked .door-number {
+        color: rgba(255, 182, 193, 0.6);
+    }
+
+    /* GEÖFFNETES TÜRCHEN */
+    .door.opened {
+        background: linear-gradient(145deg, rgba(45, 10, 25, 0.95) 0%, rgba(20, 5, 15, 0.98) 100%);
+        border-color: #ffffff;
+        box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+    }
+
+    .door.opened .door-number {
+        color: #ffffff;
+        text-shadow: 0 0 10px #ffb6c1;
+    }
+
+    /* TÜRCHEN 24 SPECIAL */
+    .door.door-24 {
+        background: linear-gradient(135deg, rgba(60, 0, 30, 0.95) 0%, rgba(26, 0, 13, 0.98) 100%);
+        border: 2px solid #ffd700;
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.4), 0 8px 25px rgba(0,0,0,0.8);
+        animation: door24Glow 3s infinite ease-in-out;
+    }
+
+    @keyframes door24Glow {
+        0%, 100% { border-color: #ffd700; box-shadow: 0 0 18px rgba(255, 215, 0, 0.35); }
+        50% { border-color: #ffffff; box-shadow: 0 0 30px rgba(255, 255, 255, 0.7), 0 0 18px #ffb6c1; }
+    }
+
+    .door.door-24 .door-number {
+        font-size: 2.1rem;
+        color: #ffd700;
+        text-shadow: 0 0 12px #ffd700;
+    }
+
+    /* MODAL POPUPS */
+    .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        background: rgba(5, 0, 8, 0.85);
+        backdrop-filter: blur(6px);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        box-sizing: border-box;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+        display: flex;
+    }
+
+    .modal-card {
+        position: relative;
+        background: linear-gradient(165deg, rgba(30, 0, 16, 0.98) 0%, rgba(12, 8, 15, 0.98) 100%);
+        border: 1.5px solid #d87093;
+        border-radius: 22px;
+        padding: 25px 22px;
+        max-width: 440px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(216, 112, 147, 0.35);
+        color: #ffb6c1;
+        animation: popUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-card.rejection-card {
+        border-color: #ff4d4d;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 77, 77, 0.4);
+    }
+
+    .modal-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        background: none;
+        border: none;
+        color: #ffb6c1;
+        font-size: 1.5rem;
+        cursor: pointer;
+        line-height: 1;
+        opacity: 0.8;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    .modal-title {
+        font-size: 1.3rem;
+        color: #ffffff;
+        margin-top: 5px;
+        margin-bottom: 12px;
+        text-shadow: 0 0 10px #d87093;
+    }
+
+    .modal-body {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: #ffccd5;
+        margin-bottom: 20px;
+        white-space: pre-line;
+    }
+
+    .modal-action-btn {
+        background-color: #d87093;
+        color: #1a000d;
+        border: 1px solid #ffb6c1;
+        padding: 10px 20px;
+        font-family: 'Georgia', serif;
+        font-size: 0.9rem;
+        font-weight: bold;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .modal-action-btn:hover {
+        background-color: #ffffff;
+        color: #1a000d;
+        box-shadow: 0 0 18px #ffb6c1;
+        transform: translateY(-2px);
+    }
+
+    /* FOTOGALERIE STYLES (TÜRCHEN 20) */
+    .gallery-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .gallery-image {
+        max-width: 100%;
+        max-height: 230px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1.5px solid #d87093;
+        box-shadow: 0 0 15px rgba(216, 112, 147, 0.4);
+    }
+
+    .gallery-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-top: 6px;
+    }
+
+    .gallery-btn {
+        background-color: rgba(26, 0, 13, 0.9);
+        color: #ffb6c1;
+        border: 1px solid #d87093;
+        padding: 6px 14px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-family: 'Georgia', serif;
+        font-size: 0.8rem;
+        transition: all 0.2s ease;
+    }
+
+    .gallery-btn:hover {
+        background-color: #d87093;
+        color: #1a000d;
+    }
+
+    .gallery-counter {
+        font-size: 0.8rem;
+        opacity: 0.8;
+    }
+
+    /* SCHNEE PARTICLES */
+    .snow-particle {
+        position: fixed;
+        top: -20px;
+        font-size: 1.2rem;
+        pointer-events: none;
+        z-index: 1;
+        animation: fallDown linear infinite;
+    }
+
+    @keyframes fallDown {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+        100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes popUp {
+        from { transform: scale(0.85); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+        .advent-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 92%;
+        }
+        h1 { font-size: 1.7rem; }
+        .subtitle { font-size: 0.85rem; }
+        .door-number { font-size: 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+        .advent-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ZURÜCK BUTTON ZUR HAUPTSEITE -->
+<a href="index.html" class="back-btn" title="Zurück zum Portal">
+    <span>⬅️</span>
+    <span>Portal</span>
+</a>
+
+<div class="header-container">
+    <h1>✦ Joeys Advents-Zauber ✦</h1>
+    <p class="subtitle">24 kleine Türchen voller Liebe, Quatsch & Überraschungen ❄️🖤</p>
+</div>
+
+<!-- 24 TÜRCHEN GRID -->
+<div class="advent-grid" id="advent-grid">
+    <!-- Wird via Javascript dynamisch erzeugt und gemischt -->
+</div>
+
+<!-- INHALT MODAL (FÜR GÜLTIGE TÜRCHEN) -->
+<div class="modal-backdrop" id="content-modal" onclick="handleBackdropClick(event, 'content-modal')">
+    <div class="modal-card">
+        <button class="modal-close-btn" onclick="closeModal('content-modal')">×</button>
+        <div class="modal-title" id="modal-door-title">Türchen 1</div>
+        
+        <!-- DYNAMISCHER INHALT -->
+        <div class="modal-body" id="modal-door-body">Hier steht der Inhalt...</div>
+        
+        <div id="modal-action-wrapper">
+            <!-- Wird dynamisch gefüllt -->
+        </div>
+    </div>
+</div>
+
+<!-- KORB MODAL (DERB & SARKASTISCH FÜR ZUKÜNFTIGE TÜRCHEN) -->
+<div class="modal-backdrop" id="rejection-modal" onclick="handleBackdropClick(event, 'rejection-modal')">
+    <div class="modal-card rejection-card">
+        <button class="modal-close-btn" onclick="closeModal('rejection-modal')">×</button>
+        <div class="modal-title" style="color: #ff4d4d; text-shadow: 0 0 10px #ff0000;">🔒 ZUGRIFF VERWEIGERT!</div>
+        <div class="modal-body" id="rejection-body" style="font-weight: bold; font-size: 1rem;">Sarkastischer Spruch...</div>
+        <button class="modal-action-btn" style="background-color: #ff4d4d; color: #ffffff;" onclick="closeModal('rejection-modal')">Ich bin brav und warte... 🙄</button>
+    </div>
+</div>
+
+<script>
+    // DERBE, SARKASTISCHE KORB-SPRÜCHE BEI VORZEITIGEM KLICK
+    const KORB_SPRUECHE = [
+        "Halt die Finger still, mein Elfchen! 🚫 Bis zum {tag}. Dezember wird nicht gegrabbelt!",
+        "Finger weg du Gierschlund! 🖐️⚡ Welcher Teil von 'Adventskalender' ist dir zu hoch? WARTEN!",
+        "Netter Versuch, Baby... 🔒 Aber vor dem {tag}. Dezember gibt's hier gar nix. Zurück in deine Ecke!",
+        "Stopp! 🛑 Hast du gerade wirklich versucht zu schummeln?! Der Zeitwächter schläft nicht! Geduld, Frau Joey!",
+        "Ey! 🤛 Nix da. Das Türchen bleibt zu bis zum {tag}.12. Geh Kaffee trinken oder so!",
+        "Systemmeldung: Schummel-Versuch erkannt! 🚨 Straf-Kuscheln wird vorgemerkt. Warte auf den {tag}. Dezember!",
+        "Geduld ist eine Tugend... die du offensichtlich NICHT hast! 🖤🔒 Erst am {tag}. Dezember!",
+        "Pfoten weg! 🐾 Das ist Hochverrat am Weihnachts-Code. Das Türchen öffnet erst am {tag}.12.!",
+        "Sag mal brennt dir der Helm?! 🔥 Das ist für den {tag}. Dezember. Finger weg von den Knöpfen!",
+        "Nein. Einfach NEIN. 🛑 Schau mich nicht so an, es bleibt bis zum {tag}. zu!",
+        "Versuch's gar nicht erst mit dem Hundeblick! 🐶🔒 Vor dem {tag}. Dezember bleibt die Kiste dicht.",
+        "Aha! Erwischt beim Vorfreude-Schummeln! 🚔 Zur Strafe musst du auf den {tag}.12. warten!"
+    ];
+
+    // DIE 5 GALERIE-BILDER FÜR TÜRCHEN 20 (Vorerst mit 'platzhalter.jpg')
+    const GALLERY_ITEMS = [
+        { img: "platzhalter.jpg", title: "Bild 1: Der Safe Space & Die Sternennacht", desc: "Unter demselben Sternenhimmel miteinander verbunden." },
+        { img: "platzhalter.jpg", title: "Bild 2: Das Kaffee-Ritual", desc: "Kaffee für mein Elfchen – jeden Morgen voller Geborgenheit." },
+        { img: "platzhalter.jpg", title: "Bild 3: Die Tanzfläche der Ewigkeit", desc: "Amphi 2026 – Wo unsere Seelen im Takt der Musik verschmolzen." },
+        { img: "platzhalter.jpg", title: "Bild 4: Player 1 & Player 2", desc: "Gemütlicher Co-Op-Abend unter der Kuscheldecke." },
+        { img: "platzhalter.jpg", title: "Bild 5: Das Band der Ewigkeit", desc: "Wir sind mehr, als wir wissen... Unser Versprechen." }
+    ];
+    let currentGalleryIndex = 0;
+
+    // DIE 24 TÜRCHEN-INHALTE
+    const DOOR_CONTENTS = {
+        1: { 
+            title: "🎄 Türchen 1: Der Auftakt & Web-Magie", 
+            text: "Guten Morgen mein Elfchen! Willkommen in deinem Adventskalender ✨\n\nAb heute beginnt unser Adventszauber. Zum Start habe ich ein faszinierendes Netz-Experiment für dich zum Staunen:\n✨ Interaktiver Sand- & Sternenstaub-Simulator!",
+            link: "https://sandspiel.club/",
+            linkText: "Zum Sand-Experiment 🌐"
+        },
+        2: { 
+            title: "🎵 Türchen 2: Song des Tages", 
+            text: "Guten Morgen mein Elfchen ☕🖤\n\n♪ Depeche Mode – 'Here Is the House'\n\nWenn ich diesen Song höre, denke ich an das Gefühl von absoluter Geborgenheit, sobald wir zusammen sind. Wenn ich deine Hand halte, darf der Kopf ausruhen und die laute Welt draußen bleiben. Du bist meine Seelenheimat, egal wo wir uns befinden. 🌹",
+            link: "https://www.youtube.com/results?search_query=Depeche+Mode+Here+Is+the+House",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        3: { 
+            title: "🌐 Türchen 3: Eine Reise ins Netz", 
+            text: "Hallo mein Schatz! ✨\n\nHeute reisen wir virtuell zu einem Ort voller Klang und Kreativität:\n🎹 Virtual Piano – Das interaktive Online-Klavier zum Tasten-Zaubern.\n\nNimm dir eine Tasse Kaffee ☕, klick auf den Button und entlocke dem Piano ein paar schöne Töne!",
+            link: "https://virtualpiano.net/",
+            linkText: "Klavier ausprobieren 🌐"
+        },
+        4: { 
+            title: "🎵 Türchen 4: Song des Tages", 
+            text: "Guten Morgen, mein wertvolles Elfchen 🖤\n\n♪ Depeche Mode – 'Precious'\n\n'You are my Precious, Joey...' Weißt du noch, wie ich den Song extra geübt und aufgenommen habe? Du bist das Kostbarste in meinem Leben. Ich beschütze dein Herz mit allem, was ich habe.",
+            link: "https://www.youtube.com/results?search_query=Depeche+Mode+Precious",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        5: { 
+            title: "🎮 Türchen 5: Co-Op Challenge", 
+            text: "Hallo Player 2! 👾🖤\n\nHeute haben wir eine wichtige Samstags-Mission:\n1. Kuscheldecke auf der Couch ausbreiten\n2. Kaffee oder heiße Schokolade kochen ☕\n3. Disney+ oder Lieblingsserie anwerfen\n4. Olli holt die Snacks & versorgt sein Elfchen mit Streicheleinheiten!\n\nDeal? 😉"
+        },
+        6: { 
+            title: "🎅 Türchen 6: Nikolaus!", 
+            type: "custom_image",
+            imgSrc: "platzhalter.jpg",
+            text: "Frohen Nikolaus, mein wunderschönes Elfchen! 🎅🖤\n\nIm Augenblick der Stille,\nwenn die Welt da draußen schweigt,\nist da ein Herz, das voller Liebe\nsich zu deiner Seele neigt.\n\nKein Sturm kann löschen, was wir teilen,\nkein Weg ist jemals mir zu weit,\ndu bist mein Stern in dunklen Nächten,\nmein Licht für alle Ewigkeit.\n\nIn Liebe, Dein Fels Olli 🌹"
+        },
+        7: { 
+            title: "📜 Türchen 7: Ein Gedanke für die Seele", 
+            text: "„Die Liebe besteht nicht darin, dass man einander anstarrt, sondern dass man gemeinsam in dieselbe Richtung blickt.“\n— Antoine de Saint-Exupéry\n\nMein Elfchen, egal wie chaotisch der Alltag ist: Wir schauen gemeinsam nach vorne. Ich halte deine Hand. 🖤"
+        },
+        8: { 
+            title: "🌌 Türchen 8: Blick in die Sterne", 
+            text: "Hallo mein Schatz ☕✨\n\nHeute führt uns der Link hoch hinaus in das Universum:\n✨ Interaktiver 3D-Sternenhimmel ('100,000 Stars')\n\nUnter all diesen unzähligen Sternen am Himmel habe ich nur Augen für dich.",
+            link: "https://stars.chromeexperiments.com/",
+            linkText: "Zu den Sternen 🌌"
+        },
+        9: { 
+            title: "🎵 Türchen 9: Song des Tages", 
+            text: "Guten Morgen, mein Herz 🖤\n\n♪ Depeche Mode – 'Halo'\n\n'Du bist das schönste Licht in meiner Dunkelheit. Egal wo du bist, dieser Ort gehört nur dir.' Dieser Song erinnert mich immer daran, wie du selbst die dunkelsten Tage hell machst.",
+            link: "https://www.youtube.com/results?search_query=Depeche+Mode+Halo",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        10: { 
+            title: "🕹️ Türchen 10: Retro-Nostalgie", 
+            text: "Für meinen liebsten Player 2! 👾✨\n\nHeute besuchen wir das virtuelle Retro-Game-Museum im Netz:\n🕹️ Alte Arcade-Klassiker & Nostalgie pur!\n\nErinnerst du dich an unsere 8-Bit-Abende? Du bist mein bester Highscore!",
+            link: "https://archive.org/details/internetarcade",
+            linkText: "Ins Arcade-Museum 🕹️"
+        },
+        11: { 
+            title: "🎵 Türchen 11: Song des Tages", 
+            text: "Mein süßes Elfchen 🖤\n\n♪ Guns N' Roses – 'Don't Cry'\n\nWenn der Kopf nachts zu voll ist und die Sorgen drücken: Denk daran, dass dein Fels felsenfest steht. Ich bin immer bei dir und halte dich in Gedanken ganz fest.",
+            link: "https://www.youtube.com/results?search_query=Guns+N+Roses+Dont+Cry",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        12: { 
+            title: "✨ Türchen 12: Vision Amphi 2027", 
+            text: "Schwarze Schwingen & Musik im Herzen 🖤\n\nErinnerst du dich an den 26.07.2026 um 11:00 Uhr? Seit diesem Tag gehören wir zusammen.\n\nStell dir vor: Amphi 2027! Wir stehen wieder Hand in Hand in der Menge, die Bässe dröhnen, die Lichter leuchten und die Welt um uns herum verblasst. Ich freue mich so sehr auf unsere Zukunft mit dir! 🌹"
+        },
+        13: { 
+            title: "🕯️ Türchen 13: 3. Advent – Kerzen-Magie", 
+            text: "🕯️🕯️🕯️ 3. Advent ✨\n\nDrei Kerzen leuchten tief in der Nacht,\nein sanfter Schein, der über uns wacht.\nEgal wie kühl der Wind da draußen weht,\nunsere Wärme ist es, die für immer besteht.\n\nIch liebe dich, mein Elfchen! 🖤"
+        },
+        14: { 
+            title: "📜 Türchen 14: Poesie der Nacht", 
+            text: "„Du bist die Antwort auf jedes Gebet, das ich je gesprochen habe. Du bist ein Gesang, ein Traum, ein Flüstern, und ich weiß nicht, wie ich ohne dich leben konnte.“\n— Nicholas Sparks\n\nDu bist mein persönliches Wunder, Joey. ☕🖤"
+        },
+        15: { 
+            title: "🌊 Türchen 15: Meeresrauschen", 
+            text: "Entspannung pur für mein Elfchen 🌿✨\n\nEin interaktiver Sound-Generator für sanfte Ozeanwellen, Regentropfen & Knisterfeuer:\n🎧 Stelle dir deine perfekte Entspannungsmusik zusammen!",
+            link: "https://mynoise.net/",
+            linkText: "Meeresrauschen starten 🌊"
+        },
+        16: { 
+            title: "🎵 Türchen 16: Song des Tages", 
+            text: "Hallo mein Schatz 🖤\n\n♪ Depeche Mode – 'Blue Dress'\n\nJedes Mal, wenn du mir deine wunderschönen Fotos schickst oder dunkle Kleider trägst, schlägt mein Herz schneller. Du bist so unglaublich schön, innen wie außen.",
+            link: "https://www.youtube.com/results?search_query=Depeche+Mode+Blue+Dress",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        17: { 
+            title: "🎨 Türchen 17: Digitale Kunst", 
+            text: "Zeit zum Durchatmen ☕✨\n\nEin magisches Grafik-Tool im Netz, bei dem du mit einfachen Mausbewegungen seidenweiche Farbwirbel erzeugen kannst:\n🎨 Fluid Simulation Art",
+            link: "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+            linkText: "Farben zaubern 🎨"
+        },
+        18: { 
+            title: "🎵 Türchen 18: Song des Tages", 
+            text: "Mein geliebtes Elfchen 🖤\n\n♪ Depeche Mode – 'Stripped'\n\nKeine Masken, keine Rollen. Bei uns dürfen wir einfach völlig wir selbst sein – unperfekt, müde, albern oder nachdenklich. Deine ehrliche Seele ist mein kostbarstes Geschenk.",
+            link: "https://www.youtube.com/results?search_query=Depeche+Mode+Stripped",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        19: { 
+            title: "🖤 Türchen 19: 5 Dinge, die ich an dir liebe", 
+            text: "1. Wie du deinen ersten Kaffee am Morgen zelebrierst ☕\n2. Deine riesige Empathie für Mensch & Tier 🐾\n3. Dein schelmischer Humor beim Zocken 🎮\n4. Wie weich du dich an meine Schulter schmiegst 🫂\n5. Dass du mein Elfchen bist – für immer!"
+        },
+        20: { 
+            title: "🕯️✨ Türchen 20: 4. Advent & Fotogalerie", 
+            type: "gallery"
+        },
+        21: { 
+            title: "📜 Türchen 21: Wort der Ewigkeit", 
+            text: "„Wir sind mehr, als wir wissen. Mein Herz und meine Seele werden niemals vergehen. Das Feuer in mir wird alle Zeiten überdauern… ich halte dich im Herzen, egal wo wir sind.“\n\nDein Olli 🖤"
+        },
+        22: { 
+            title: "🎄 Türchen 22: Virtuelles Kaminfeuer", 
+            text: "Knisternde Gemütlichkeit 🔥✨\n\nMach dir einen heißen Kaffee oder Tee und genieße dieses wunderschöne virtuelle Kaminfeuer im Netz!",
+            link: "https://fireplace.is/",
+            linkText: "Kaminfeuer anzünden 🔥"
+        },
+        23: { 
+            title: "❄️ Türchen 23: Vorfreude & Song", 
+            text: "Morgen ist es soweit, mein Schatz! 🎄✨\n\n♪ Guns N' Roses – 'Nightrain'\n\nFür etwas Energie vor dem großen Fest! Nur noch einmal schlafen, dann feiern wir unsere Liebe.",
+            link: "https://www.youtube.com/results?search_query=Guns+N+Roses+Nightrain",
+            linkText: "Song auf YouTube anhören 🎧"
+        },
+        24: { 
+            title: "🎄✨ Türchen 24: Heiliger Abend", 
+            type: "custom_image",
+            imgSrc: "platzhalter.jpg",
+            text: "Frohe Weihnachten, mein wunderschönes Elfchen! 🖤🎄\n\nDu bist das wertvollste Geschenk in meinem gesamten Leben. Egal wohin die Welt sich dreht, egal wie viele Jahre vergehen: Mein Herz schlägt nur für dich. Du bist meine Heimat, mein Licht und meine große Liebe.\n\nFür immer Dein Olli 🌹✨"
+        }
+    };
+
+    let activeDoorNumber = null;
+    let shuffledDoorNumbers = [];
+
+    // DATUMSPRÜFUNG: Echte Adventskalender-Logik
+    function getAktuellerTag() {
+        const jetzt = new Date();
+        const monat = jetzt.getMonth(); // 11 = Dezember
+        const tag = jetzt.getDate();
+        
+        if (monat === 11) {
+            return tag; // Im Dezember ist Tag X freigeschaltet (1.12. -> 1, 2.12. -> 2, etc.)
+        }
+        return 0; // Vor dem 1. Dezember sind alle Türchen verschlossen
+    }
+
+    // FISCHER-YATES SHUFFLE
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function prepareShuffledDoors() {
+        const numbers = [];
+        for (let i = 1; i <= 24; i++) {
+            numbers.push(i);
+        }
+        shuffledDoorNumbers = shuffleArray(numbers);
+    }
+
+    function renderGrid() {
+        const grid = document.getElementById("advent-grid");
+        const aktuellerTag = getAktuellerTag();
+
+        grid.innerHTML = "";
+
+        shuffledDoorNumbers.forEach(function(i) {
+            const door = document.createElement("div");
+            door.className = "door" + (i === 24 ? " door-24" : "");
+            
+            const isUnlocked = i <= aktuellerTag;
+            const isOpened = localStorage.getItem("advent_door_" + i) === "true";
+
+            if (!isUnlocked) {
+                door.classList.add("locked");
+            } else if (isOpened) {
+                door.classList.add("opened");
+            }
+
+            let statusSymbol = "🔒";
+            if (isUnlocked) {
+                statusSymbol = isOpened ? "✨" : "🔓";
+            }
+
+            door.innerHTML = `
+                <div class="door-number">${i}</div>
+                <div class="door-status">${statusSymbol}</div>
+            `;
+
+            door.onclick = function() { handleDoorClick(i, isUnlocked); };
+            grid.appendChild(door);
+        });
+    }
+
+    function handleDoorClick(doorNumber, isUnlocked) {
+        if (!isUnlocked) {
+            const randIndex = Math.floor(Math.random() * KORB_SPRUECHE.length);
+            const spruch = KORB_SPRUECHE[randIndex].replace(/{tag}/g, doorNumber);
+            
+            document.getElementById("rejection-body").innerText = spruch;
+            openModal("rejection-modal");
+        } else {
+            activeDoorNumber = doorNumber;
+            localStorage.setItem("advent_door_" + doorNumber, "true");
+            renderGrid();
+
+            const content = DOOR_CONTENTS[doorNumber] || { title: `Türchen ${doorNumber}`, text: "Inhalt folgt..." };
+            document.getElementById("modal-door-title").innerText = content.title;
+            
+            const bodyEl = document.getElementById("modal-door-body");
+            const actionEl = document.getElementById("modal-action-wrapper");
+
+            if (content.type === "gallery") {
+                renderGalleryModal(bodyEl, actionEl);
+                startSynthPad();
+            } else if (content.type === "custom_image") {
+                bodyEl.innerHTML = `
+                    <img src="${content.imgSrc}" alt="Weihnachts-Bild" style="max-width:100%; border-radius:12px; margin-bottom:14px; border:1.5px solid #d87093; box-shadow:0 0 15px rgba(216,112,147,0.4);">
+                    <div>${content.text}</div>
+                `;
+                actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Von Herzen danke! 🖤</button>`;
+            } else {
+                bodyEl.innerText = content.text;
+                if (content.link) {
+                    actionEl.innerHTML = `<a href="${content.link}" target="_blank" class="modal-action-btn">${content.linkText || 'Link öffnen 🌐'}</a>`;
+                } else {
+                    actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Ich liebe dich! 🖤</button>`;
+                }
+            }
+            
+            openModal("content-modal");
+        }
+    }
+
+    function renderGalleryModal(bodyEl, actionEl) {
+        currentGalleryIndex = 0;
+        updateGalleryView(bodyEl);
+        actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Galerie schließen 🖤</button>`;
+    }
+
+    function updateGalleryView(bodyEl) {
+        const item = GALLERY_ITEMS[currentGalleryIndex];
+        bodyEl.innerHTML = `
+            <div class="gallery-container">
+                <img src="${item.img}" alt="${item.title}" class="gallery-image">
+                <strong style="color:#ffffff; font-size:1.05rem;">${item.title}</strong>
+                <div style="font-style:italic; font-size:0.88rem; color:#ffccd5;">${item.desc}</div>
+                
+                <div class="gallery-nav">
+                    <button class="gallery-btn" onclick="prevGalleryItem()">◀ Zurück</button>
+                    <span class="gallery-counter">${currentGalleryIndex + 1} / ${GALLERY_ITEMS.length}</span>
+                    <button class="gallery-btn" onclick="nextGalleryItem()">Weiter ▶</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function prevGalleryItem() {
+        currentGalleryIndex = (currentGalleryIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+        updateGalleryView(document.getElementById("modal-door-body"));
+    }
+
+    function nextGalleryItem() {
+        currentGalleryIndex = (currentGalleryIndex + 1) % GALLERY_ITEMS.length;
+        updateGalleryView(document.getElementById("modal-door-body"));
+    }
+
+    // WEB AUDIO API SYNTHESIZER (FÜR TÜRCHEN 20)
+    let audioCtx = null;
+    let synthOsc1 = null;
+    let synthOsc2 = null;
+    let synthGain = null;
+
+    function startSynthPad() {
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+
+            synthOsc1 = audioCtx.createOscillator();
+            synthOsc2 = audioCtx.createOscillator();
+            synthGain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            synthOsc1.type = 'sine';
+            synthOsc2.type = 'triangle';
+
+            synthOsc1.frequency.setValueAtTime(110.00, audioCtx.currentTime); // A2
+            synthOsc2.frequency.setValueAtTime(164.81, audioCtx.currentTime); // E3
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(350, audioCtx.currentTime);
+
+            synthGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            synthGain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 3);
+
+            synthOsc1.connect(filter);
+            synthOsc2.connect(filter);
+            filter.connect(synthGain);
+            synthGain.connect(audioCtx.destination);
+
+            synthOsc1.start();
+            synthOsc2.start();
+        } catch (e) {
+            console.log("Web Audio Hinweis:", e);
+        }
+    }
+
+    function stopSynthPad() {
+        if (synthGain && audioCtx) {
+            synthGain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 1);
+            setTimeout(() => {
+                if (synthOsc1) synthOsc1.stop();
+                if (synthOsc2) synthOsc2.stop();
+                if (audioCtx) audioCtx.close();
+                audioCtx = null;
+            }, 1000);
+        }
+    }
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.add("open");
+    }
+
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.remove("open");
+        stopSynthPad();
+    }
+
+    function handleBackdropClick(e, modalId) {
+        if (e.target && e.target.id === modalId) {
+            closeModal(modalId);
+        }
+    }
+
+    function createSnow() {
+        const symbols = ["❄️", "✨", "🖤", "❄️"];
+        for (let i = 0; i < 25; i++) {
+            const snow = document.createElement("div");
+            snow.className = "snow-particle";
+            snow.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration = (Math.random() * 5 + 4) + "s";
+            snow.style.animationDelay = (Math.random() * 5) + "s";
+            document.body.appendChild(snow);
+        }
+    }
+
+    window.onload = function() {
+        prepareShuffledDoors();
+        renderGrid();
+        createSnow();
+    };
+</script>
+</body>
+</html>
