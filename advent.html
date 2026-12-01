@@ -317,9 +317,26 @@
         animation: fallDown linear infinite;
     }
 
+    /* GOLDGLITZERREGEN PARTICLES (TÜRCHEN 24) */
+    .gold-particle {
+        position: fixed;
+        top: -20px;
+        font-size: 1.4rem;
+        pointer-events: none;
+        z-index: 2000;
+        animation: fallGold linear forwards;
+        filter: drop-shadow(0 0 8px #ffd700);
+    }
+
     @keyframes fallDown {
         0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
         100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fallGold {
+        0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 1; }
+        50% { transform: translateY(50vh) rotate(180deg) scale(1.3); opacity: 0.95; }
+        100% { transform: translateY(105vh) rotate(360deg) scale(0.6); opacity: 0; }
     }
 
     @keyframes fadeIn {
@@ -410,13 +427,13 @@
         "Aha! Erwischt beim Vorfreude-Schummeln! 🚔 Zur Strafe musst du auf den {tag}.12. warten!"
     ];
 
-    // DIE 5 GALERIE-BILDER FÜR TÜRCHEN 20 (Vorerst mit 'platzhalter.jpg')
+    // DIE 5 GALERIE-BILDER FÜR TÜRCHEN 20
     const GALLERY_ITEMS = [
-        { img: "platzhalter.jpg", title: "Bild 1: Der Safe Space & Die Sternennacht", desc: "Unter demselben Sternenhimmel miteinander verbunden." },
-        { img: "platzhalter.jpg", title: "Bild 2: Das Kaffee-Ritual", desc: "Kaffee für mein Elfchen – jeden Morgen voller Geborgenheit." },
-        { img: "platzhalter.jpg", title: "Bild 3: Die Tanzfläche der Ewigkeit", desc: "Amphi 2026 – Wo unsere Seelen im Takt der Musik verschmolzen." },
-        { img: "platzhalter.jpg", title: "Bild 4: Player 1 & Player 2", desc: "Gemütlicher Co-Op-Abend unter der Kuscheldecke." },
-        { img: "platzhalter.jpg", title: "Bild 5: Das Band der Ewigkeit", desc: "Wir sind mehr, als wir wissen... Unser Versprechen." }
+        { img: "20-1.jpg", title: "Bild 1: Der Safe Space & Die Sternennacht", desc: "Unter demselben Sternenhimmel miteinander verbunden." },
+        { img: "20-2.jpg", title: "Bild 2: Das Kaffee-Ritual", desc: "Kaffee für mein Elfchen – jeden Morgen voller Geborgenheit." },
+        { img: "20-3.jpg", title: "Bild 3: Die Tanzfläche der Ewigkeit", desc: "Amphi 2026 – Wo unsere Seelen im Takt der Musik verschmolzen." },
+        { img: "20-4.jpg", title: "Bild 4: Player 1 & Player 2", desc: "Gemütlicher Co-Op-Abend unter der Kuscheldecke." },
+        { img: "20-5.jpg", title: "Bild 5: Das Band der Ewigkeit", desc: "Wir sind mehr, als wir wissen... Unser Versprechen." }
     ];
     let currentGalleryIndex = 0;
 
@@ -451,14 +468,14 @@
             text: "Hallo Player 2! 👾🖤\n\nHeute haben wir eine wichtige Samstags-Mission:\n1. Kuscheldecke auf der Couch ausbreiten\n2. Kaffee oder heiße Schokolade kochen ☕\n3. Disney+ oder Lieblingsserie anwerfen\n4. Olli holt die Snacks & versorgt sein Elfchen mit Streicheleinheiten!\n\nDeal? 😉"
         },
         6: { 
-            title: "🎅 Türchen 6: Nikolaus!", 
+            title: "🎅 Türchen 6: Nikolaus-Special!", 
             type: "custom_image",
-            imgSrc: "platzhalter.jpg",
-            text: "Frohen Nikolaus, mein wunderschönes Elfchen! 🎅🖤\n\nIm Augenblick der Stille,\nwenn die Welt da draußen schweigt,\nist da ein Herz, das voller Liebe\nsich zu deiner Seele neigt.\n\nKein Sturm kann löschen, was wir teilen,\nkein Weg ist jemals mir zu weit,\ndu bist mein Stern in dunklen Nächten,\nmein Licht für alle Ewigkeit.\n\nIn Liebe, Dein Fels Olli 🌹"
+            imgSrc: "6-Nikolaus.jpg",
+            text: "Frohen Nikolaus, mein wunderschönes Elfchen! 🎅🖤\n\nDer Nikolaus war da und hat deinen Stiefel kontrolliert:\n✅ 100% zuckersüßes Elfchen\n✅ Unendlicher Kaffee-Vorrat genehmigt ☕\n✅ 1x Gutschein für Ollis Spezial-Verwöhnprogramm (Kaffee ans Bett + Serien-Kuscheln nach Deiner Wahl!)\n\nIn Liebe, Dein Rabenreiter 🌹"
         },
         7: { 
-            title: "📜 Türchen 7: Ein Gedanke für die Seele", 
-            text: "„Die Liebe besteht nicht darin, dass man einander anstarrt, sondern dass man gemeinsam in dieselbe Richtung blickt.“\n— Antoine de Saint-Exupéry\n\nMein Elfchen, egal wie chaotisch der Alltag ist: Wir schauen gemeinsam nach vorne. Ich halte deine Hand. 🖤"
+            title: "☕ Türchen 7: Das Kaffee-Gesetz", 
+            text: "Paragraph 1 der Olli & Joey Hausordnung:\n\nDer erste Schluck Kaffee am Morgen gehört dir in aller Ruhe. Wer dein Elfchen-Morgenritual stört, bekommt es direkt mit deinem Rabenreiter zu tun! 🛡️☕\n\nDanke, dass du jeden Morgen mit mir zelebrierst, mein Schatz. 🖤"
         },
         8: { 
             title: "🌌 Türchen 8: Blick in die Sterne", 
@@ -480,7 +497,7 @@
         },
         11: { 
             title: "🎵 Türchen 11: Song des Tages", 
-            text: "Mein süßes Elfchen 🖤\n\n♪ Guns N' Roses – 'Don't Cry'\n\nWenn der Kopf nachts zu voll ist und die Sorgen drücken: Denk daran, dass dein Fels felsenfest steht. Ich bin immer bei dir und halte dich in Gedanken ganz fest.",
+            text: "Mein süßes Elfchen 🖤\n\n♪ Guns N' Roses – 'Don't Cry'\n\nWenn der Kopf nachts zu voll ist und die Sorgen drücken: Denk daran, dass dein Rabenreiter immer an deiner Seite steht. Ich bin bei dir und halte dich in Gedanken ganz fest.",
             link: "https://www.youtube.com/results?search_query=Guns+N+Roses+Dont+Cry",
             linkText: "Song auf YouTube anhören 🎧"
         },
@@ -489,12 +506,12 @@
             text: "Schwarze Schwingen & Musik im Herzen 🖤\n\nErinnerst du dich an den 26.07.2026 um 11:00 Uhr? Seit diesem Tag gehören wir zusammen.\n\nStell dir vor: Amphi 2027! Wir stehen wieder Hand in Hand in der Menge, die Bässe dröhnen, die Lichter leuchten und die Welt um uns herum verblasst. Ich freue mich so sehr auf unsere Zukunft mit dir! 🌹"
         },
         13: { 
-            title: "🕯️ Türchen 13: 3. Advent – Kerzen-Magie", 
-            text: "🕯️🕯️🕯️ 3. Advent ✨\n\nDrei Kerzen leuchten tief in der Nacht,\nein sanfter Schein, der über uns wacht.\nEgal wie kühl der Wind da draußen weht,\nunsere Wärme ist es, die für immer besteht.\n\nIch liebe dich, mein Elfchen! 🖤"
+            title: "🕯️ Türchen 13: 3. Advent & Song-Rätsel", 
+            text: "🕯️🕯️🕯️ 3. Advent! ✨\n\nEin kleines Rätsel für mein schlaues Elfchen:\nWelcher Depeche Mode Song passt perfekt zu uns, wenn die Welt da draußen zu laut wird?\n\n💡 Tipp: 'Here Is the...' 🏠\n\n(Auflösung: Wenn wir zusammen sind, ist überall unser Zuhause & Safe Space. Ich liebe dich! 🖤)"
         },
         14: { 
-            title: "📜 Türchen 14: Poesie der Nacht", 
-            text: "„Du bist die Antwort auf jedes Gebet, das ich je gesprochen habe. Du bist ein Gesang, ein Traum, ein Flüstern, und ich weiß nicht, wie ich ohne dich leben konnte.“\n— Nicholas Sparks\n\nDu bist mein persönliches Wunder, Joey. ☕🖤"
+            title: "🎟️ Türchen 14: Der VIP-Kuschel-Gutschein", 
+            text: "Gutschein-Code: #PLAYER2-KUSCHELN-2026 🎟️✨\n\nDieser Gutschein berechtigt Frau Joey zu:\n- 1x uneingeschränkte Herrschaft über das Fernsehprogramm 📺\n- Unbegrenztes Kopf-an-Ollis-Schulter-Legen 🫂\n- Olli holt Snacks & sorgt für maximale Geborgenheit ☕\n\nJederzeit einlösbar, verfällt niemals! 🖤"
         },
         15: { 
             title: "🌊 Türchen 15: Meeresrauschen", 
@@ -529,14 +546,14 @@
             type: "gallery"
         },
         21: { 
-            title: "📜 Türchen 21: Wort der Ewigkeit", 
-            text: "„Wir sind mehr, als wir wissen. Mein Herz und meine Seele werden niemals vergehen. Das Feuer in mir wird alle Zeiten überdauern… ich halte dich im Herzen, egal wo wir sind.“\n\nDein Olli 🖤"
+            title: "🖤 Türchen 21: Amphi & Schwarze Schwingen", 
+            text: "Weißt du noch? Amphi Festival 2026, 11:00 Uhr 🖤\n\nSeit diesem Moment gibt es für mich nur noch einen Takt. Egal wie laut, wild oder chaotisch das Leben wird: Unsere schwarzen Schwingen tragen uns gemeinsam durch jede Nacht.\n\nDu bist mein Anker, mein Elfchen. Für immer! 🌹"
         },
         22: { 
-            title: "🎄 Türchen 22: Virtuelles Kaminfeuer", 
-            text: "Knisternde Gemütlichkeit 🔥✨\n\nMach dir einen heißen Kaffee oder Tee und genieße dieses wunderschöne virtuelle Kaminfeuer im Netz!",
-            link: "https://fireplace.is/",
-            linkText: "Kaminfeuer anzünden 🔥"
+            title: "🔥 Türchen 22: Knisternder Zufluchtsort", 
+            text: "Kuschel dich tief in deine Lieblingsdecke, mein wunderschönes Elfchen ☕🔥\n\nHier ist dein ganz persönlicher Zufluchtsort im Netz: Ein knisterndes Kaminfeuer, sanfter Wind und beruhigender Regen für gemütliche Stunden.\n\nMach dir deinen Lieblingskaffee, nimm meine Hand und lausche den wohligen Klängen! 🖤✨",
+            link: "https://asoftmurmur.com/",
+            linkText: "Kaminfeuer & Knisterzauber starten 🎧🔥"
         },
         23: { 
             title: "❄️ Türchen 23: Vorfreude & Song", 
@@ -547,24 +564,23 @@
         24: { 
             title: "🎄✨ Türchen 24: Heiliger Abend", 
             type: "custom_image",
-            imgSrc: "platzhalter.jpg",
-            text: "Frohe Weihnachten, mein wunderschönes Elfchen! 🖤🎄\n\nDu bist das wertvollste Geschenk in meinem gesamten Leben. Egal wohin die Welt sich dreht, egal wie viele Jahre vergehen: Mein Herz schlägt nur für dich. Du bist meine Heimat, mein Licht und meine große Liebe.\n\nFür immer Dein Olli 🌹✨"
+            imgSrc: "24-xmas.jpg",
+            text: "Frohe Weihnachten, mein wunderschönes Elfchen! 🖤🎄\n\nDu bist das wertvollste Geschenk in meinem gesamten Leben. Egal wohin die Welt sich dreht, egal wie viele Jahre vergehen: Mein Herz schlägt nur für dich. Du bist meine Heimat, mein Licht und meine große Liebe.\n\nFür immer Dein Rabenreiter 🌹✨"
         }
     };
 
     let activeDoorNumber = null;
     let shuffledDoorNumbers = [];
 
-    // DATUMSPRÜFUNG: Echte Adventskalender-Logik
+    // DATUMSPRÜFUNG: Echtes Datum im Dezember (Datumssperre aktiv)
     function getAktuellerTag() {
-        const jetzt = new Date();
-        const monat = jetzt.getMonth(); // 11 = Dezember
-        const tag = jetzt.getDate();
+        const heute = new Date();
+        const monat = heute.getMonth(); // 11 = Dezember (0-basiert)
         
         if (monat === 11) {
-            return tag; // Im Dezember ist Tag X freigeschaltet (1.12. -> 1, 2.12. -> 2, etc.)
+            return Math.min(heute.getDate(), 24); // Schaltet im Dezember täglich 1 bis 24 frei
         }
-        return 0; // Vor dem 1. Dezember sind alle Türchen verschlossen
+        return monat < 11 ? 0 : 24; // Vor Dezember: 0 (alles gesperrt), nach Dezember: 24
     }
 
     // FISCHER-YATES SHUFFLE
@@ -630,6 +646,11 @@
             localStorage.setItem("advent_door_" + doorNumber, "true");
             renderGrid();
 
+            // TRIGGER GOLDGLITZERREGEN FÜR TÜRCHEN 24
+            if (doorNumber === 24) {
+                createGoldGlitter();
+            }
+
             const content = DOOR_CONTENTS[doorNumber] || { title: `Türchen ${doorNumber}`, text: "Inhalt folgt..." };
             document.getElementById("modal-door-title").innerText = content.title;
             
@@ -644,13 +665,13 @@
                     <img src="${content.imgSrc}" alt="Weihnachts-Bild" style="max-width:100%; border-radius:12px; margin-bottom:14px; border:1.5px solid #d87093; box-shadow:0 0 15px rgba(216,112,147,0.4);">
                     <div>${content.text}</div>
                 `;
-                actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Von Herzen danke! 🖤</button>`;
+                actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">In Liebe & Ewigkeit 🌹✨</button>`;
             } else {
                 bodyEl.innerText = content.text;
                 if (content.link) {
                     actionEl.innerHTML = `<a href="${content.link}" target="_blank" class="modal-action-btn">${content.linkText || 'Link öffnen 🌐'}</a>`;
                 } else {
-                    actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Ich liebe dich! 🖤</button>`;
+                    actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Für immer Dein Rabenreiter 🌹🖤</button>`;
                 }
             }
             
@@ -661,7 +682,7 @@
     function renderGalleryModal(bodyEl, actionEl) {
         currentGalleryIndex = 0;
         updateGalleryView(bodyEl);
-        actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Galerie schließen 🖤</button>`;
+        actionEl.innerHTML = `<button class="modal-action-btn" onclick="closeModal('content-modal')">Galerie schließen 🖤✨</button>`;
     }
 
     function updateGalleryView(bodyEl) {
@@ -691,55 +712,83 @@
         updateGalleryView(document.getElementById("modal-door-body"));
     }
 
-    // WEB AUDIO API SYNTHESIZER (FÜR TÜRCHEN 20)
+    // WEB AUDIO API: SPIELUHR / DEPECHE MODE ARPEGGIATOR (FÜR TÜRCHEN 20)
     let audioCtx = null;
-    let synthOsc1 = null;
-    let synthOsc2 = null;
-    let synthGain = null;
+    let arpeggioInterval = null;
 
     function startSynthPad() {
         try {
             const AudioContext = window.AudioContext || window.webkitAudioContext;
             audioCtx = new AudioContext();
 
-            synthOsc1 = audioCtx.createOscillator();
-            synthOsc2 = audioCtx.createOscillator();
-            synthGain = audioCtx.createGain();
-            const filter = audioCtx.createBiquadFilter();
+            // Melodische Tonfolge im Spieluhr- / Depeche-Mode-Stil (Frequenzen in Hz)
+            const melody = [
+                440.00, // A4
+                523.25, // C5
+                659.25, // E5
+                783.99, // G5
+                880.00, // A5
+                783.99, // G5
+                659.25, // E5
+                523.25, // C5
+                392.00, // G4
+                493.88, // B4
+                587.33, // D5
+                659.25, // E5
+                783.99, // G5
+                659.25, // E5
+                587.33, // D5
+                493.88  // B4
+            ];
 
-            synthOsc1.type = 'sine';
-            synthOsc2.type = 'triangle';
+            let noteIndex = 0;
 
-            synthOsc1.frequency.setValueAtTime(110.00, audioCtx.currentTime); // A2
-            synthOsc2.frequency.setValueAtTime(164.81, audioCtx.currentTime); // E3
+            function playNote(freq) {
+                if (!audioCtx || audioCtx.state === 'closed') return;
 
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(350, audioCtx.currentTime);
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
 
-            synthGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-            synthGain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 3);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-            synthOsc1.connect(filter);
-            synthOsc2.connect(filter);
-            filter.connect(synthGain);
-            synthGain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
 
-            synthOsc1.start();
-            synthOsc2.start();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 1.25);
+            }
+
+            playNote(melody[noteIndex]);
+            noteIndex = (noteIndex + 1) % melody.length;
+
+            arpeggioInterval = setInterval(() => {
+                playNote(melody[noteIndex]);
+                noteIndex = (noteIndex + 1) % melody.length;
+            }, 320);
+
         } catch (e) {
             console.log("Web Audio Hinweis:", e);
         }
     }
 
     function stopSynthPad() {
-        if (synthGain && audioCtx) {
-            synthGain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 1);
+        if (arpeggioInterval) {
+            clearInterval(arpeggioInterval);
+            arpeggioInterval = null;
+        }
+        if (audioCtx) {
             setTimeout(() => {
-                if (synthOsc1) synthOsc1.stop();
-                if (synthOsc2) synthOsc2.stop();
-                if (audioCtx) audioCtx.close();
+                try {
+                    if (audioCtx) audioCtx.close();
+                } catch(e) {}
                 audioCtx = null;
-            }, 1000);
+            }, 300);
         }
     }
 
@@ -770,6 +819,24 @@
             snow.style.animationDuration = (Math.random() * 5 + 4) + "s";
             snow.style.animationDelay = (Math.random() * 5) + "s";
             document.body.appendChild(snow);
+        }
+    }
+
+    // TÜRCHEN 24 SPECIAL: GOLDGLITZERREGEN
+    function createGoldGlitter() {
+        const goldSymbols = ["✨", "⭐", "💫", "🌟", "⚜️", "🟡"];
+        for (let i = 0; i < 45; i++) {
+            const glitter = document.createElement("div");
+            glitter.className = "gold-particle";
+            glitter.innerText = goldSymbols[Math.floor(Math.random() * goldSymbols.length)];
+            glitter.style.left = Math.random() * 100 + "vw";
+            glitter.style.animationDuration = (Math.random() * 3 + 2.5) + "s";
+            glitter.style.animationDelay = (Math.random() * 1.5) + "s";
+            document.body.appendChild(glitter);
+
+            setTimeout(() => {
+                glitter.remove();
+            }, 5500);
         }
     }
 
